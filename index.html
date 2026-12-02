@@ -63,11 +63,25 @@ button{cursor:pointer}
 .out svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .out:hover{background:#ffffff1a}
 .logo{flex:none}.tblw{overflow-x:auto}
-@media (max-width:1420px){.out span{display:none}.out{width:44px;padding:0;justify-content:center}.tabs button{padding:0 10px}}
+@media (max-width:1420px){.out span{display:none}.out{width:44px;padding:0;justify-content:center}.tabs button{padding:0 10px}.tabs svg{display:none}.logo .pill{display:none}}
+@media (max-width:1180px){.tabs button{padding:0 8px;font-size:14px}.add-d{padding:0 12px}}
 .danger-zone{border-color:color-mix(in srgb,var(--exp) 45%,var(--line))}
 .pform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end;margin-top:14px}
 .pform select{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;width:100%}
 @media (max-width:900px){.pform{grid-template-columns:minmax(0,1fr)}.out span{display:none}.out{padding:0;width:44px;justify-content:center}.top-in{gap:8px}}
+.tag.st-p{background:#fff1d6;color:#8a5a00}.tag.st-a{background:#dff5ea;color:#00694a}.tag.st-r{background:#fde4e0;color:#a32a17}
+:root[data-theme=dark] .tag.st-p{background:#3a2c0c;color:#ffd58a}:root[data-theme=dark] .tag.st-a{background:#0f3326;color:#7fe3bd}:root[data-theme=dark] .tag.st-r{background:#3d1712;color:#ffb4a6}
+.row.nc .ra b{opacity:.55;text-decoration:line-through;text-decoration-thickness:1px}
+.fixbn.pendbn{background:#fff1d6;color:#5c3d00}.fixbn.pendbn .btn{background:#8a5a00;color:#fff}
+.cnt{font-style:normal;font-size:11px;font-weight:700;background:var(--coral);color:#2a0d07;border-radius:99px;padding:1px 6px;margin-left:4px}
+.bnav .cnt{position:absolute;top:2px;left:calc(50% + 4px);margin:0;padding:0 5px;line-height:16px}
+.aprow{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+.aprow:first-child{border-top:0}.aprow .rt span{white-space:normal}.aprow .nb{font-style:normal;font-weight:600;color:var(--ink)}
+.apbtn{display:flex;gap:8px;margin-top:8px;justify-content:flex-end;flex-wrap:wrap}
+.aptot{display:flex;justify-content:flex-end;gap:12px;align-items:baseline;border-top:2px solid var(--line);padding-top:12px;margin-top:4px;font-size:15px}
+.acchint{background:#fff1d6;color:#5c3d00;border-radius:10px;padding:10px 12px;margin-top:12px}
+.role.ketoan{background:#e3ecff;color:#1d3f8a}
+@media (max-width:600px){.aprow{grid-template-columns:28px minmax(0,1fr)}.aprow .ra{grid-column:1/-1;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.apbtn{margin:0}}
 /* top bar */
 .top{background:var(--brand);color:#fff;position:sticky;top:0;z-index:20}
 .top-in{display:flex;align-items:center;gap:16px;height:64px}
@@ -228,8 +242,8 @@ main{padding-bottom:24px}
  .hero-grid{grid-template-columns:minmax(0,1fr);gap:18px}
  main{padding-bottom:110px}
  .fixbn{margin-top:4px}
- .bnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;background:var(--brand);border-radius:24px;height:68px;padding:0 4px;box-shadow:0 12px 32px #00231d59,0 0 0 1px #ffffff14 inset}
- .bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:60px;background:none;border:0;font-size:11px;color:#ffffffa6;font-weight:500;white-space:nowrap}
+ .bnav{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:center;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;background:var(--brand);border-radius:24px;height:68px;padding:0 4px;box-shadow:0 12px 32px #00231d59,0 0 0 1px #ffffff14 inset}
+ .bnav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:60px;background:none;border:0;font-size:10.5px;padding:0 1px;color:#ffffffa6;font-weight:500;white-space:nowrap}
  .bnav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
  .bnav button.on{color:#fff}.bnav button.on svg{stroke:var(--lime)}
  .bnav .mid{justify-self:center;width:56px;height:56px;border-radius:50%;background:var(--lime);color:#00463c;box-shadow:0 6px 18px #0000004d}
@@ -307,6 +321,12 @@ vi: {
   nav_report: 'Báo cáo', nav_more: 'Khác', pDay: 'Ngày', pWeek: 'Tuần', pMonth: 'Tháng', pQuarter: 'Quý', pYear: 'Năm', pCustom: 'Tùy chọn', from: 'Từ ngày', to: 'Đến ngày',
   reportTitle: 'Báo cáo thu chi', balance: 'Chênh lệch', chBy: 'Diễn biến thu chi', incByCat: 'Thu theo loại', noIncPeriod: 'Chưa có khoản thu trong kỳ', noExpPeriod: 'Chưa có khoản chi trong kỳ',
   calendar: 'Lịch thu chi · {m}', calHint: 'Xanh (+) là thu, đỏ (−) là chi, K = nghìn. Bấm một ngày để xem chi tiết.', txInPeriod: 'Giao dịch trong kỳ', noPeriodTx: 'Không có giao dịch trong kỳ này',
+  roleAcc: 'Kế toán', stPending: 'Chờ duyệt', stApproved: 'Đã xuất tiền', stRejected: 'Từ chối', nav_approve: 'Duyệt chi',
+  approveTitle: 'Duyệt chi của kế toán', approveLead: 'Khoản chi kế toán nhập chỉ được tính vào sổ sau khi admin xác nhận đã xuất tiền.',
+  approveBtn: 'Xác nhận xuất tiền', rejectBtn: 'Từ chối', noPending: 'Không có khoản nào đang chờ duyệt', pendingBanner: '{n} khoản chi của kế toán đang chờ bạn xác nhận · {x}',
+  reviewBtn: 'Xem và duyệt', approvedToast: 'Đã xác nhận xuất tiền', rejectedToast: 'Đã từ chối khoản chi', recentDecisions: 'Đã xử lý gần đây', waiting: 'Đang chờ duyệt ({n})',
+  accHint: 'Khoản chi này sẽ chờ admin xác nhận xuất tiền mới được tính vào sổ.', myPending: '{n} khoản bạn nhập đang chờ admin duyệt · {x}', approveQ: 'Xác nhận đã xuất tiền?', rejectQ: 'Từ chối khoản chi này?',
+  enteredBy: 'Người nhập', decidedBy: '{s} bởi {u} lúc {d}', approveAll: 'Xác nhận tất cả ({n})', approveAllQ: 'Xác nhận xuất tiền cho {n} khoản?', notCounted: 'Chưa tính vào sổ',
   newGroup: 'Nhóm mới', groupName: 'Tên nhóm mới, VD: Tiền điện thoại', addBtn: 'Thêm',
   autoOut: 'Đã tự đăng xuất vì không thao tác trong 2 phút', savedSheet: 'Đã lưu vào Google Sheet', saving: 'Đang lưu…',
   purgeTitle: 'Xóa dữ liệu giao dịch', purgeHint: 'Chỉ admin. Xóa vĩnh viễn giao dịch trên Google Sheet, không thể khôi phục. Tài khoản người dùng vẫn được giữ.',
@@ -316,7 +336,7 @@ vi: {
     bad_username: 'Tên đăng nhập 3–30 ký tự: chữ thường không dấu, số, dấu chấm hoặc gạch dưới', user_exists: 'Tên đăng nhập đã tồn tại', short_pw: 'Mật khẩu cần ít nhất 6 ký tự',
     login_required: 'Vui lòng đăng nhập', bad_session: 'Phiên đăng nhập không hợp lệ hoặc đã hết hạn, vui lòng đăng nhập lại', user_gone: 'Tài khoản không còn tồn tại',
     pw_changed: 'Mật khẩu đã thay đổi, vui lòng đăng nhập lại', admin_only: 'Chỉ admin được làm việc này', wrong_pw: 'Mật khẩu hiện tại không đúng', tx_not_found: 'Không tìm thấy giao dịch',
-    no_perm: 'Bạn không có quyền làm việc này', user_not_found: 'Không tìm thấy tài khoản', self_delete: 'Không thể xóa tài khoản đang đăng nhập', bad_amount: 'Số tiền phải lớn hơn 0',
+    locked_tx: 'Khoản này đã được xác nhận xuất tiền, chỉ admin được sửa hoặc xóa', no_perm: 'Bạn không có quyền làm việc này', user_not_found: 'Không tìm thấy tài khoản', self_delete: 'Không thể xóa tài khoản đang đăng nhập', bad_amount: 'Số tiền phải lớn hơn 0',
     no_cat: 'Hãy chọn hoặc nhập loại', bad_date: 'Ngày giờ không hợp lệ', bad_request: 'Dữ liệu gửi lên không hợp lệ', bad_action: 'Hành động không hợp lệ',
     no_sheet: 'Không tìm thấy Google Sheet của máy chủ', network: 'Không kết nối được máy chủ. Kiểm tra mạng hoặc URL Apps Script.', server: 'Lỗi máy chủ' }
 },
@@ -357,6 +377,12 @@ en: {
   nav_report: 'Reports', nav_more: 'More', pDay: 'Day', pWeek: 'Week', pMonth: 'Month', pQuarter: 'Quarter', pYear: 'Year', pCustom: 'Custom', from: 'From', to: 'To',
   reportTitle: 'Income & spending report', balance: 'Net', chBy: 'Income & spending over time', incByCat: 'Income by category', noIncPeriod: 'No income in this period', noExpPeriod: 'No spending in this period',
   calendar: 'Calendar · {m}', calHint: 'Green (+) is income, red (−) is spending, K = thousand. Tap a day for details.', txInPeriod: 'Transactions in period', noPeriodTx: 'No transactions in this period',
+  roleAcc: 'Accountant', stPending: 'Pending', stApproved: 'Paid out', stRejected: 'Rejected', nav_approve: 'Approvals',
+  approveTitle: 'Accountant payment approvals', approveLead: 'Expenses entered by accountants only count in the books after an admin confirms the money was paid out.',
+  approveBtn: 'Confirm payout', rejectBtn: 'Reject', noPending: 'Nothing is waiting for approval', pendingBanner: '{n} accountant expenses are waiting for your confirmation · {x}',
+  reviewBtn: 'Review', approvedToast: 'Payout confirmed', rejectedToast: 'Expense rejected', recentDecisions: 'Recently processed', waiting: 'Waiting for approval ({n})',
+  accHint: 'This expense will wait for an admin to confirm the payout before it counts.', myPending: '{n} of your entries are waiting for admin approval · {x}', approveQ: 'Confirm this was paid out?', rejectQ: 'Reject this expense?',
+  enteredBy: 'Entered by', decidedBy: '{s} by {u} at {d}', approveAll: 'Confirm all ({n})', approveAllQ: 'Confirm payout for {n} items?', notCounted: 'Not counted yet',
   newGroup: 'New group', groupName: 'New group name, e.g. Phone bill', addBtn: 'Add',
   autoOut: 'Signed out after 2 minutes of inactivity', savedSheet: 'Saved to Google Sheets', saving: 'Saving…',
   purgeTitle: 'Delete transaction data', purgeHint: 'Admins only. Permanently deletes transactions in Google Sheets; this cannot be undone. User accounts are kept.',
@@ -369,7 +395,7 @@ en: {
     bad_username: 'Username must be 3–30 characters: lowercase letters, numbers, dot or underscore', user_exists: 'That username is already taken', short_pw: 'Password needs at least 6 characters',
     login_required: 'Please sign in', bad_session: 'Your session is invalid or has expired, please sign in again', user_gone: 'This account no longer exists',
     pw_changed: 'Password was changed, please sign in again', admin_only: 'Only admins can do this', wrong_pw: 'Current password is incorrect', tx_not_found: 'Transaction not found',
-    no_perm: 'You don’t have permission to do this', user_not_found: 'Account not found', self_delete: 'You can’t delete the account you are signed in with', bad_amount: 'Amount must be greater than 0',
+    locked_tx: 'This payment is already confirmed; only an admin can change or delete it', no_perm: 'You don’t have permission to do this', user_not_found: 'Account not found', self_delete: 'You can’t delete the account you are signed in with', bad_amount: 'Amount must be greater than 0',
     no_cat: 'Choose or type a category', bad_date: 'Invalid date or time', bad_request: 'Invalid request', bad_action: 'Invalid action',
     no_sheet: 'The server’s Google Sheet was not found', network: 'Can’t reach the server. Check your connection or the Apps Script URL.', server: 'Server error' }
 },
@@ -410,6 +436,12 @@ ht: {
   nav_report: 'Rapò', nav_more: 'Plis', pDay: 'Jou', pWeek: 'Semèn', pMonth: 'Mwa', pQuarter: 'Trimès', pYear: 'Ane', pCustom: 'Pèsonalize', from: 'Soti', to: 'Rive',
   reportTitle: 'Rapò revni ak depans', balance: 'Diferans', chBy: 'Revni ak depans sou tan', incByCat: 'Revni pa kategori', noIncPeriod: 'Pa gen revni nan peryòd la', noExpPeriod: 'Pa gen depans nan peryòd la',
   calendar: 'Kalandriye · {m}', calHint: 'Vèt (+) se revni, wouj (−) se depans, K = mil. Peze yon jou pou wè detay.', txInPeriod: 'Tranzaksyon nan peryòd la', noPeriodTx: 'Pa gen tranzaksyon nan peryòd sa a',
+  roleAcc: 'Kontab', stPending: 'Ap tann', stApproved: 'Peye', stRejected: 'Refize', nav_approve: 'Apwobasyon',
+  approveTitle: 'Apwouve peman kontab', approveLead: 'Depans kontab antre yo konte nan kaye a sèlman apre yon admin konfime lajan an soti.',
+  approveBtn: 'Konfime peman', rejectBtn: 'Refize', noPending: 'Pa gen anyen k ap tann apwobasyon', pendingBanner: '{n} depans kontab ap tann konfimasyon ou · {x}',
+  reviewBtn: 'Revize', approvedToast: 'Peman konfime', rejectedToast: 'Depans refize', recentDecisions: 'Dènye trete', waiting: 'K ap tann apwobasyon ({n})',
+  accHint: 'Depans sa a ap tann yon admin konfime peman an anvan li konte.', myPending: '{n} nan sa ou antre ap tann apwobasyon admin · {x}', approveQ: 'Konfime lajan sa a soti?', rejectQ: 'Refize depans sa a?',
+  enteredBy: 'Antre pa', decidedBy: '{s} pa {u} a {d}', approveAll: 'Konfime tout ({n})', approveAllQ: 'Konfime peman pou {n} depans?', notCounted: 'Poko konte',
   newGroup: 'Nouvo gwoup', groupName: 'Non nouvo gwoup, egz: Kat telefòn', addBtn: 'Ajoute',
   autoOut: 'Ou dekonekte otomatikman apre 2 minit san aktivite', savedSheet: 'Anrejistre nan Google Sheets', saving: 'Ap anrejistre…',
   purgeTitle: 'Efase done tranzaksyon', purgeHint: 'Se sèlman admin. Sa efase tranzaksyon yo nan Google Sheets pou tout tan, ou pa ka rekipere yo. Kont itilizatè yo rete.',
@@ -422,7 +454,7 @@ ht: {
     bad_username: 'Non itilizatè dwe gen 3–30 karaktè: lèt miniskil, chif, pwen oswa tirè anba', user_exists: 'Non itilizatè sa a deja pran', short_pw: 'Modpas la bezwen omwen 6 karaktè',
     login_required: 'Tanpri konekte', bad_session: 'Sesyon ou pa valab oswa li ekspire, tanpri konekte ankò', user_gone: 'Kont sa a pa egziste ankò',
     pw_changed: 'Modpas la chanje, tanpri konekte ankò', admin_only: 'Se sèlman admin ki ka fè sa', wrong_pw: 'Modpas aktyèl la pa bon', tx_not_found: 'Nou pa jwenn tranzaksyon an',
-    no_perm: 'Ou pa gen pèmisyon pou fè sa', user_not_found: 'Nou pa jwenn kont lan', self_delete: 'Ou pa ka efase kont ou konekte avè l la', bad_amount: 'Montan an dwe plis pase 0',
+    locked_tx: 'Peman sa a deja konfime; se sèlman admin ki ka chanje oswa efase l', no_perm: 'Ou pa gen pèmisyon pou fè sa', user_not_found: 'Nou pa jwenn kont lan', self_delete: 'Ou pa ka efase kont ou konekte avè l la', bad_amount: 'Montan an dwe plis pase 0',
     no_cat: 'Chwazi oswa tape yon kategori', bad_date: 'Dat oswa lè a pa valab', bad_request: 'Demann lan pa valab', bad_action: 'Aksyon an pa valab',
     no_sheet: 'Nou pa jwenn Google Sheet sèvè a', network: 'Nou pa ka jwenn sèvè a. Tcheke koneksyon an oswa URL Apps Script la.', server: 'Erè sèvè' }
 }};
@@ -432,6 +464,7 @@ const store = {
 };
 let LANG = L[store.get('ct_lang')] ? store.get('ct_lang') : 'vi';
 const t = (k, v) => { let s = L[LANG][k] ?? L.vi[k] ?? k; if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]); return s; };
+const errTextKey = k => L[LANG].err[k] || L.vi.err[k] || k;
 const errText = e => { const m = String(e && e.message || e); return L[LANG].err[m] || L.vi.err[m] || m; };
 
 const CATS = {
@@ -458,6 +491,8 @@ const dayLabel = d => { const dt = new Date(d + 'T00:00'); return L[LANG].dayFmt
 
 const S = { token: null, user: null, tx: [], users: [], month: curMonth(), view: 'home', viewUser: 'all', f: { q: '', type: 'all', cat: 'all' }, cur: store.get('ct_cur') || 'USD', authMode: 'login', rp: { mode: 'month', anchor: '', from: '', to: '' } };
 const isAdmin = () => S.user && S.user.role === 'admin';
+const isAcc = () => S.user && S.user.role === 'ketoan';
+const roleName = r => r === 'admin' ? t('roleAdmin') : r === 'ketoan' ? t('roleAcc') : t('roleUser');
 const fmt = n => { const v = Math.abs(+n || 0); try { return new Intl.NumberFormat(L[LANG].locale, { style: 'currency', currency: S.cur, currencyDisplay: 'narrowSymbol', maximumFractionDigits: S.cur === 'VND' ? 0 : 2 }).format(v); } catch (e) { return v.toLocaleString() + ' ' + S.cur; } };
 const fmtC = n => fmtK(n);
 const fmtK = n => { const v = Math.abs(+n || 0), f = (x, u) => new Intl.NumberFormat(L[LANG].locale, { maximumFractionDigits: x < 10 ? 1 : x < 100 ? 1 : 0 }).format(x) + u;
@@ -481,7 +516,8 @@ const Local = (() => {
     const users = [
       { username: 'admin', name: 'Quản trị viên', role: 'admin', hash: hashL('admin' + 'admin123'), created: '2026-09-01' },
       { username: 'lan', name: 'Trần Thị Lan', role: 'user', hash: hashL('lan' + '123456'), created: '2026-09-01' },
-      { username: 'minh', name: 'Lê Văn Minh', role: 'user', hash: hashL('minh' + '123456'), created: '2026-09-01' }];
+      { username: 'minh', name: 'Lê Văn Minh', role: 'user', hash: hashL('minh' + '123456'), created: '2026-09-01' },
+      { username: 'account', name: 'Kế toán', role: 'ketoan', hash: hashL('account' + 'demo123'), created: '2026-09-01' }];
     let r = 11; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
     const tx = [], today = nowLocal(), cm = curMonth();
     const add = (u, type, category, amt, datetime, note, fixed) => { if (datetime > today) return; tx.push({ id: 'd' + tx.length, username: u, type, category, amount: Math.round(amt * 100) / 100, datetime, note, fixed: !!fixed, created: datetime }); };
@@ -504,10 +540,15 @@ const Local = (() => {
         if (rnd() > .95) add(u, 'chi', 'Sức khỏe', 8 + rnd() * 30, `${ds}T17:${mi()}`, '');
       }
     }
+    const cmo = curMonth(), pm = addMonth(cmo, -1);
+    [['Xe nâng', 180, `${pm}-03T09:00`, 'approved', 'Thuê xe nâng bốc hàng'], ['Thuê người', 120, `${pm}-12T08:30`, 'rejected', 'Thuê 4 người dọn kho'],
+     ['Lương cộng tác viên', 650, `${pm}-28T15:00`, 'approved', 'Trả lương CTV'], ['Thuê người', 90, `${pm}-29T08:30`, 'pending', 'Thuê 3 người bốc container'],
+     ['Xe nâng', 150, `${cmo}-01T10:00`, 'pending', 'Xe nâng 1 ngày'], ['Lương cộng tác viên', 700, `${cmo}-01T16:00`, 'pending', 'Lương CTV đợt 1']]
+      .forEach(([c, a, d, st, n], i) => { if (d <= today) tx.push({ id: 'k' + i, username: 'account', type: 'chi', category: c, amount: a, datetime: d, note: n, fixed: false, created: d, status: st, approved_by: st === 'pending' ? '' : 'admin', approved_at: st === 'pending' ? '' : d }); });
     return { users, tx };
   }
-  let db = store.get('ct_demo_db_v4') || seed();
-  const save = () => store.set('ct_demo_db_v4', db);
+  let db = store.get('ct_demo_db_v6') || seed();
+  const save = () => store.set('ct_demo_db_v6', db);
   const pub = u => ({ username: u.username, name: u.name, role: u.role, created: u.created });
   const auth = tk => { if (!tk) throw Error('login_required'); const u = db.users.find(x => 'demo.' + x.username === tk); if (!u) throw Error('bad_session'); return u; };
   const admin = p => { const u = auth(p.token); if (u.role !== 'admin') throw Error('admin_only'); return u; };
@@ -527,14 +568,20 @@ const Local = (() => {
     listTx(p) { const u = auth(p.token); return { tx: u.role === 'admin' ? db.tx : db.tx.filter(x => x.username === u.username) }; },
     saveTx(p) {
       const u = auth(p.token), c = cleanTx(p.tx), ts = nowLocal();
-      if (p.tx.id) { const x = db.tx.find(y => y.id === p.tx.id); if (!x) throw Error('tx_not_found'); if (u.role !== 'admin' && x.username !== u.username) throw Error('no_perm'); Object.assign(x, c, { updated: ts }); save(); return { tx: x }; }
+      if (p.tx.id) {
+        const x = db.tx.find(y => y.id === p.tx.id); if (!x) throw Error('tx_not_found'); if (u.role !== 'admin' && x.username !== u.username) throw Error('no_perm');
+        if (u.role !== 'admin' && x.status === 'approved') throw Error('locked_tx');
+        Object.assign(x, c, { updated: ts }); if (u.role === 'ketoan') Object.assign(x, { status: 'pending', approved_by: '', approved_at: '' }); save(); return { tx: x };
+      }
       let owner = u.username; if (u.role === 'admin' && p.tx.username && db.users.some(y => y.username === p.tx.username)) owner = p.tx.username;
-      const x = { id: 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), username: owner, ...c, created: ts }; db.tx.push(x); save(); return { tx: x };
+      const x = { id: 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), username: owner, ...c, created: ts, status: u.role === 'ketoan' ? 'pending' : '', approved_by: '', approved_at: '' }; db.tx.push(x); save(); return { tx: x };
     },
     addMany(p) { return { tx: p.items.map(it => A.saveTx({ token: p.token, tx: it }).tx) }; },
-    deleteTx(p) { const u = auth(p.token), i = db.tx.findIndex(x => x.id === p.id); if (i < 0) throw Error('tx_not_found'); if (u.role !== 'admin' && db.tx[i].username !== u.username) throw Error('no_perm'); db.tx.splice(i, 1); save(); return {}; },
+    deleteTx(p) { const u = auth(p.token), i = db.tx.findIndex(x => x.id === p.id); if (i < 0) throw Error('tx_not_found'); if (u.role !== 'admin' && db.tx[i].username !== u.username) throw Error('no_perm'); if (u.role !== 'admin' && db.tx[i].status === 'approved') throw Error('locked_tx'); db.tx.splice(i, 1); save(); return {}; },
     listUsers(p) { admin(p); return { users: db.users.map(pub) }; },
-    createUser(p) { admin(p); return { user: pub(newUser(p, p.role === 'admin' ? 'admin' : 'user')) }; },
+    approveTx(p) { const me = admin(p), ids = [].concat(p.ids || p.id || []), st = p.decision === 'rejected' ? 'rejected' : 'approved', ts = nowLocal(); const out = [];
+      ids.forEach(id => { const x = db.tx.find(y => y.id === id); if (!x) throw Error('tx_not_found'); Object.assign(x, { status: st, approved_by: me.username, approved_at: ts }); out.push(x); }); save(); return { tx: out }; },
+    createUser(p) { admin(p); return { user: pub(newUser(p, ['admin', 'ketoan'].includes(p.role) ? p.role : 'user')) }; },
     deleteUser(p) { const me = admin(p), un = norm(p.username); if (un === me.username) throw Error('self_delete'); db.users = db.users.filter(x => x.username !== un); db.tx = db.tx.filter(x => x.username !== un); save(); return {}; },
     resetPassword(p) { admin(p); const u = db.users.find(x => x.username === norm(p.username)); if (!u) throw Error('user_not_found'); checkPw(p.password); u.hash = hashL(u.username + p.password); save(); return {}; },
     changePassword(p) { const u = auth(p.token); if (u.hash !== hashL(u.username + p.oldPassword)) throw Error('wrong_pw'); checkPw(p.newPassword); u.hash = hashL(u.username + p.newPassword); save(); return {}; },
@@ -561,11 +608,14 @@ const toDT = v => {
   if (isNaN(d)) { const m = s0.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/); return m ? `${m[3]}-${pad(m[2])}-${pad(m[1])}T${pad(m[4] || 0)}:${m[5] || '00'}` : s0.slice(0, 16); }
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 };
-const normTx = x => ({ ...x, id: String(x.id), amount: +String(x.amount).replace(/[^\d.\-]/g, '') || 0, type: String(x.type).trim().toLowerCase() === 'thu' ? 'thu' : 'chi', category: String(x.category || '').trim() || 'Khác', username: String(x.username || '').trim().toLowerCase(), datetime: toDT(x.datetime), note: x.note || '', fixed: x.fixed === true || String(x.fixed).toUpperCase() === 'TRUE' });
+const normTx = x => ({ ...x, id: String(x.id), amount: +String(x.amount).replace(/[^\d.\-]/g, '') || 0, type: String(x.type).trim().toLowerCase() === 'thu' ? 'thu' : 'chi', category: String(x.category || '').trim() || 'Khác', username: String(x.username || '').trim().toLowerCase(), datetime: toDT(x.datetime), note: x.note || '', fixed: x.fixed === true || String(x.fixed).toUpperCase() === 'TRUE', status: ['pending', 'approved', 'rejected'].includes(String(x.status || '').trim()) ? String(x.status).trim() : '', approved_by: String(x.approved_by || ''), approved_at: x.approved_at ? toDT(x.approved_at) : '' });
 
 /* ====== DỮ LIỆU ====== */
-const visible = () => isAdmin() && S.viewUser !== 'all' ? S.tx.filter(x => x.username === S.viewUser) : S.tx;
+const counted = x => x.status !== 'pending' && x.status !== 'rejected';
+const visibleAll = () => isAdmin() && S.viewUser !== 'all' ? S.tx.filter(x => x.username === S.viewUser) : S.tx;
+const visible = () => visibleAll().filter(counted);
 const monthTx = m => visible().filter(x => x.datetime.startsWith(m));
+const pendingTx = () => S.tx.filter(x => x.status === 'pending');
 const sum = (T, type) => T.reduce((s, x) => s + (x.type === type ? x.amount : 0), 0);
 const uname = un => (S.users.find(u => u.username === un) || {}).name || un;
 const showOwner = () => isAdmin() && S.viewUser === 'all';
@@ -579,6 +629,7 @@ const I = {
   cog: '<svg viewBox="0 0 24 24"><path d="M4 6h9m4 0h3M4 12h3m4 0h9M4 18h11m4 0h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>',
   report: '<svg viewBox="0 0 24 24"><path d="M12 3v9h9"/><path d="M20.5 15.5A9 9 0 1 1 8.5 3.7"/></svg>',
   more: '<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>',
+  check: '<svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>',
   logout: '<svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg>',
   plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'
 };
@@ -624,7 +675,7 @@ function renderLogin(mode = 'login', msg = '') {
       <label>${t('fullNameOpt')}<input class="in" id="aName" autocomplete="name"></label><p class="hint">${t('regHint')}</p>` : ''}
       <button class="btn primary" id="aBtn">${reg ? t('btnRegister') : t('login')}</button>
       <p class="err" id="aErr">${esc(msg)}</p>
-      ${DEMO ? `<div class="demo-note">${t('demoNote', { a: '<b>admin</b> / <b>admin123</b>', u: '<b>lan</b> / <b>123456</b>' })}</div>` : ''}
+      ${DEMO ? `<div class="demo-note">${t('demoNote', { a: '<b>admin</b> / <b>admin123</b>', u: '<b>lan</b> / <b>123456</b>' }) + ' · ' + t('roleAcc') + ': <b>account</b> / <b>demo123</b>'}</div>` : ''}
     </form>
   </section></main>`;
   app.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => renderLogin(b.dataset.mode));
@@ -651,11 +702,12 @@ async function loadData() {
 
 /* ====== KHUNG APP ====== */
 function renderApp() {
-  const nav = [['home', t('nav_home'), I.home], ['tx', t('nav_tx'), I.list], ['report', t('nav_report'), I.report], ...(isAdmin() ? [['users', t('nav_users'), I.users]] : []), ['settings', t('nav_settings'), I.cog]];
-  const navBtns = nav.map(n => `<button data-nav="${n[0]}" class="${S.view === n[0] ? 'on' : ''}" aria-label="${n[1]}">${n[2]}<span>${n[1]}</span></button>`).join('');
-  const mb = (k, l, ic, on) => `<button data-nav="${k}" class="${on ? 'on' : ''}" aria-label="${l}">${ic}<span>${l}</span></button>`;
+  const nav = [['home', t('nav_home'), I.home], ['tx', t('nav_tx'), I.list], ['report', t('nav_report'), I.report], ...(isAdmin() ? [['approve', t('nav_approve') + (pendingTx().length ? ` <em class="cnt">${pendingTx().length}</em>` : ''), I.check], ['users', t('nav_users'), I.users]] : []), ['settings', t('nav_settings'), I.cog]];
+  const navBtns = nav.map(n => `<button data-nav="${n[0]}" class="${S.view === n[0] ? 'on' : ''}" aria-label="${n[1].replace(/<[^>]+>/g, '')}">${n[2]}<span>${n[1]}</span></button>`).join('');
+  const mb = (k, l, ic, on) => `<button data-nav="${k}" class="${on ? 'on' : ''}" aria-label="${l.replace(/<[^>]+>/g, '')}">${ic}<span>${l}</span></button>`;
   const mNav = mb('home', t('nav_home'), I.home, S.view === 'home') + mb('tx', t('nav_tx'), I.list, S.view === 'tx') +
     `<button class="mid" data-add aria-label="${t('addTx')}">${I.plus}</button>` + mb('report', t('nav_report'), I.report, S.view === 'report') +
+    (isAdmin() ? mb('approve', t('nav_approve') + (pendingTx().length ? ` <em class="cnt">${pendingTx().length}</em>` : ''), I.check, S.view === 'approve') : '') +
     mb('settings', t('nav_more'), I.more, S.view === 'settings' || S.view === 'users');
   app.innerHTML = `<header class="top"><div class="wrap top-in">
     <div class="logo">${LOGO}<span>${t('appName')}</span>${DEMO ? '<em class="pill">Demo</em>' : ''}</div>
@@ -673,13 +725,14 @@ function renderView() {
   const v = document.getElementById('view'); if (!v) return;
   if (ro) { ro.disconnect(); ro = null; }
   tip.hidden = true;
-  if (S.view === 'users' && !isAdmin()) S.view = 'home';
+  if ((S.view === 'users' || S.view === 'approve') && !isAdmin()) S.view = 'home';
   if (!S.rp.anchor) { const td = nowLocal().slice(0, 10); S.rp = { mode: 'month', anchor: td, from: td.slice(0, 8) + '01', to: td }; }
-  v.innerHTML = { home: vHome, tx: vTx, report: vReport, users: vUsers, settings: vSettings }[S.view]();
+  v.innerHTML = { home: vHome, tx: vTx, report: vReport, approve: vApprove, users: vUsers, settings: vSettings }[S.view]();
   if (S.view === 'home') { ro = new ResizeObserver(() => { drawCum(); drawTrend(); }); ['chCum', 'chTrend'].forEach(id => ro.observe(document.getElementById(id))); }
   if (S.view === 'report') { bindReport(); const c = document.getElementById('chRep'); if (c) { ro = new ResizeObserver(drawReport); ro.observe(c); } }
   if (S.view === 'tx') { bindTx(); renderTxList(); }
   if (S.view === 'users') bindUsers();
+  if (S.view === 'approve') bindApprove();
   if (S.view === 'settings') bindSettings();
 }
 const ctx = () => `<div class="ctx">
@@ -688,12 +741,13 @@ const ctx = () => `<div class="ctx">
 </div>`;
 const empty = s => `<div class="empty">${s}</div>`;
 const delta = (cur, prev) => { if (!prev) return t('noPrev'); const p = Math.round((cur - prev) / prev * 100); return t('vsPrev', { a: p > 0 ? '▲' : p < 0 ? '▼' : '=', p: Math.abs(p) }); };
+const stTag = x => x.status === 'pending' ? `<small class="tag st-p">${t('stPending')}</small>` : x.status === 'approved' ? `<small class="tag st-a">${t('stApproved')}</small>` : x.status === 'rejected' ? `<small class="tag st-r">${t('stRejected')}</small>` : '';
 function txRows(list) {
   if (!list.length) return empty(t('noTx'));
   const own = showOwner();
-  return `<ul class="rows">${list.map(x => `<li class="row" data-edit="${esc(x.id)}" tabindex="0">
+  return `<ul class="rows">${list.map(x => `<li class="row${counted(x) ? '' : ' nc'}" data-edit="${esc(x.id)}" tabindex="0">
     <span class="badge" style="--c:${catColor(x.category)}">${esc(mono(x.category))}</span>
-    <div class="rt"><b>${esc(catName(x.category))}${x.fixed ? `<small class="tag">${t('fixed')}</small>` : ''}</b><span>${esc(x.note || (x.type === 'thu' ? t('income') : t('expense')))}</span></div>
+    <div class="rt"><b>${esc(catName(x.category))}${x.fixed ? `<small class="tag">${t('fixed')}</small>` : ''}${stTag(x)}</b><span>${esc(x.note || (x.type === 'thu' ? t('income') : t('expense')))}</span></div>
     <div class="ra"><b class="${x.type}">${x.type === 'thu' ? '+' : '−'}${fmt(x.amount)}</b><span>${x.datetime.slice(11)} · ${dmLabel(x.datetime.slice(8, 10), x.datetime.slice(5, 7))}${own ? ' · ' + esc(uname(x.username)) : ''}</span></div></li>`).join('')}</ul>`;
 }
 
@@ -713,6 +767,8 @@ function vHome() {
   const cats = Object.entries(by).sort((a, b) => b[1] - a[1]), mx = cats[0] ? cats[0][1] : 1;
   const recent = [...T].sort((a, b) => b.datetime.localeCompare(a.datetime)).slice(0, 6);
   const todo = fixedTodo();
+  const pend = isAdmin() ? pendingTx() : isAcc() ? S.tx.filter(x => x.status === 'pending') : [];
+  const pendBn = pend.length ? `<div class="card fixbn pendbn"><div><b>${isAdmin() ? t('pendingBanner', { n: pend.length, x: fmt(sum(pend, 'chi') + sum(pend, 'thu')) }) : t('myPending', { n: pend.length, x: fmt(sum(pend, 'chi') + sum(pend, 'thu')) })}</b></div>${isAdmin() ? `<button class="btn" data-nav="approve">${t('reviewBtn')}</button>` : ''}</div>` : '';
   const who = isAdmin() ? ' · ' + (S.viewUser === 'all' ? t('allUsers') : esc(uname(S.viewUser))) : '';
   const legend = `<div class="legend"><span><i></i>${t('inc')}</span><span><i class="exp"></i>${t('exp')}</span></div>`;
   return `<section class="hero"><div class="wrap">${ctx()}
@@ -727,6 +783,7 @@ function vHome() {
       </div>
     </div></div></section>
   <section class="wrap grid">
+    ${pendBn}
     ${todo.length ? `<div class="card fixbn"><div><b>${t('fixedBanner', { n: todo.length, m: monthLabel(m) })}</b><div style="font-size:14px">${esc(todo.map(x => catName(x.category)).join(', '))}</div></div><button class="btn" data-fixed>${t('addAll')}</button></div>` : ''}
     <article class="card span2"><header class="ch"><h2>${t('chCum')}</h2>${legend}</header><div class="fig"><svg id="chCum" role="img" aria-label="${t('chCum')}"></svg></div></article>
     <article class="card"><header class="ch"><h2>${t('byCat')}</h2><span class="legend">${fmt(chi)}</span></header>
@@ -930,7 +987,7 @@ function vTx() {
 }
 function filteredTx() {
   const q = norm(S.f.q);
-  return monthTx(S.month).filter(x => (S.f.type === 'all' || x.type === S.f.type) && (S.f.cat === 'all' || x.category === S.f.cat) &&
+  return visibleAll().filter(x => x.datetime.startsWith(S.month)).filter(x => (S.f.type === 'all' || x.type === S.f.type) && (S.f.cat === 'all' || x.category === S.f.cat) &&
     (!q || norm(`${x.category} ${catName(x.category)} ${x.note} ${x.amount} ${uname(x.username)}`).includes(q))).sort((a, b) => b.datetime.localeCompare(a.datetime));
 }
 function renderTxList() {
@@ -966,6 +1023,8 @@ function openTx(x) {
     <div class="two" style="margin-top:12px"><label class="f">${t('dateTime')}<input class="in" id="tDt" type="datetime-local" value="${esc(x.datetime)}" required></label>
     <label class="f">${t('note')}<input class="in" id="tNote" value="${esc(x.note)}" maxlength="200" placeholder="${t('notePh')}"></label></div>
     <label class="chk"><input type="checkbox" id="tFix" ${x.fixed ? 'checked' : ''}>${t('fixedChk')}</label>
+    ${isAcc() ? `<p class="hint acchint">${x.status === 'approved' ? errTextKey('locked_tx') : t('accHint')}</p>` : ''}
+    ${!isNew && x.status ? `<p class="hint" style="margin-top:8px">${stTag(x)}${x.approved_by ? ' ' + t('decidedBy', { s: '', u: esc(uname(x.approved_by)), d: esc(String(x.approved_at).replace('T', ' ')) }) : ''}</p>` : ''}
     ${isAdmin() && x.username !== S.user.username ? `<p class="hint" style="margin-top:10px">${t('txOf')} <b>${esc(uname(x.username))}</b></p>` : ''}
     <p class="err" id="tErr"></p>
     <footer>${isNew ? `<button type="button" class="btn ghost" data-close>${t('cancel')}</button>` : `<button type="button" class="btn danger" id="tDel">${t('del')}</button>`}<button class="btn primary" id="tSave">${isNew ? t('saveTx') : t('saveChanges')}</button></footer>
@@ -1002,7 +1061,7 @@ function openTx(x) {
     try {
       const r = await api('saveTx', { tx: data }), nt = normTx(r.tx), i = S.tx.findIndex(y => y.id === nt.id);
       if (i >= 0) S.tx[i] = nt; else S.tx.push(nt);
-      closeModal(); if (!nt.datetime.startsWith(S.month)) S.month = nt.datetime.slice(0, 7); renderView(); toast(DEMO ? (isNew ? t('savedTx') : t('updated')) : t('savedSheet'));
+      closeModal(); if (!nt.datetime.startsWith(S.month)) S.month = nt.datetime.slice(0, 7); renderApp(); toast(DEMO ? (isNew ? t('savedTx') : t('updated')) : t('savedSheet'));
     } catch (y) { err.textContent = errText(y); btn.disabled = false; btn.textContent = isNew ? t('saveTx') : t('saveChanges'); }
   };
   const del = document.getElementById('tDel');
@@ -1013,6 +1072,42 @@ function openTx(x) {
   };
 }
 
+/* ====== DUYỆT CHI (ADMIN) ====== */
+function apRow(x, act) {
+  return `<li class="aprow">
+    <span class="badge" style="--c:${catColor(x.category)}">${esc(mono(x.category))}</span>
+    <div class="rt"><b>${esc(catName(x.category))}${stTag(x)}</b><span>${esc(x.note || '—')}</span>
+      <span>${t('enteredBy')}: <em class="nb">${esc(uname(x.username))}</em> · ${x.datetime.replace('T', ' ')}${x.status && x.status !== 'pending' && x.approved_by ? ' · ' + t('decidedBy', { s: x.status === 'approved' ? t('stApproved') : t('stRejected'), u: esc(uname(x.approved_by)), d: esc(String(x.approved_at).replace('T', ' ')) }) : ''}</span></div>
+    <div class="ra"><b class="${x.type}">${x.type === 'thu' ? '+' : '−'}${fmt(x.amount)}</b>
+      ${act ? `<div class="apbtn"><button class="btn sm danger" data-rej="${esc(x.id)}">${t('rejectBtn')}</button><button class="btn sm primary" data-apv="${esc(x.id)}">${t('approveBtn')}</button></div>` : ''}</div></li>`;
+}
+function vApprove() {
+  const P = pendingTx().sort((a, b) => a.datetime.localeCompare(b.datetime));
+  const done = S.tx.filter(x => x.status === 'approved' || x.status === 'rejected').sort((a, b) => String(b.approved_at).localeCompare(String(a.approved_at))).slice(0, 20);
+  return `<section class="hero slim"><div class="wrap"><div class="ctx" style="padding-bottom:4px"></div><h1>${t('approveTitle')}</h1><p class="lead">${t('approveLead')}</p></div></section>
+  <section class="wrap grid">
+    <article class="card full"><header class="ch"><h2>${t('waiting', { n: P.length })}</h2>${P.length > 1 ? `<button class="btn primary sm" data-apall>${t('approveAll', { n: P.length })}</button>` : ''}</header>
+      ${P.length ? `<ul class="rows">${P.map(x => apRow(x, true)).join('')}</ul><div class="aptot"><span>${t('totalExp')}</span><b class="chi">${fmt(sum(P, 'chi'))}</b></div>` : empty(t('noPending'))}</article>
+    <article class="card full"><header class="ch"><h2>${t('recentDecisions')}</h2></header>${done.length ? `<ul class="rows">${done.map(x => apRow(x, false)).join('')}</ul>` : empty('—')}</article>
+  </section>`;
+}
+async function decide(ids, decision) {
+  const r = await api('approveTx', { ids, decision });
+  (r.tx || []).map(normTx).forEach(nt => { const i = S.tx.findIndex(y => y.id === nt.id); if (i >= 0) S.tx[i] = nt; });
+}
+function bindApprove() {
+  const run = async (ids, decision, q, okText, danger) => {
+    const x = S.tx.find(y => y.id === ids[0]);
+    const msg = ids.length > 1 ? fmt(ids.reduce((a, id) => a + (S.tx.find(y => y.id === id) || {}).amount || 0, 0)) : `${catName(x.category)} · ${fmt(x.amount)} · ${uname(x.username)}`;
+    if (!await ask(q, msg, okText, danger)) return;
+    try { await decide(ids, decision); renderApp(); toast(decision === 'approved' ? t('approvedToast') : t('rejectedToast')); } catch (e) { toast(errText(e)); }
+  };
+  document.querySelectorAll('[data-apv]').forEach(b => b.onclick = e => { e.stopPropagation(); run([b.dataset.apv], 'approved', t('approveQ'), t('approveBtn')); });
+  document.querySelectorAll('[data-rej]').forEach(b => b.onclick = e => { e.stopPropagation(); run([b.dataset.rej], 'rejected', t('rejectQ'), t('rejectBtn'), true); });
+  const all = document.querySelector('[data-apall]');
+  if (all) all.onclick = () => { const ids = pendingTx().map(x => x.id); run(ids, 'approved', t('approveAllQ', { n: ids.length }), t('approveBtn')); };
+}
+
 /* ====== NGƯỜI DÙNG (ADMIN) ====== */
 function vUsers() {
   const m = S.month;
@@ -1020,7 +1115,7 @@ function vUsers() {
   <section class="wrap grid">
     <article class="card full"><header class="ch"><h2>${t('userList', { n: S.users.length })}</h2><span class="legend">${t('figuresFor', { m: monthLabel(m) })}</span></header>
       <div class="tblw"><table class="tbl stack"><thead><tr><th>${t('fullName')}</th><th>${t('username')}</th><th>${t('role')}</th><th class="r">${t('inc')}</th><th class="r">${t('exp')}</th><th class="r">${t('nTxShort')}</th><th></th></tr></thead><tbody>
-      ${S.users.map(u => { const T = S.tx.filter(x => x.username === u.username && x.datetime.startsWith(m)); return `<tr><td><b>${esc(u.name)}</b></td><td>${esc(u.username)}</td><td><span class="role ${u.role === 'admin' ? 'admin' : ''}">${u.role === 'admin' ? t('roleAdmin') : t('regular')}</span></td>
+      ${S.users.map(u => { const T = S.tx.filter(x => x.username === u.username && x.datetime.startsWith(m)); return `<tr><td><b>${esc(u.name)}</b></td><td>${esc(u.username)}</td><td><span class="role ${u.role}">${u.role === 'user' ? t('regular') : roleName(u.role)}</span></td>
         <td class="r thu">${fmt(sum(T, 'thu'))}</td><td class="r chi">${fmt(sum(T, 'chi'))}</td><td class="r">${S.tx.filter(x => x.username === u.username).length}</td>
         <td><div class="acts"><button class="btn sm ghost" data-uview="${esc(u.username)}">${t('viewBtn')}</button><button class="btn sm ghost" data-ureset="${esc(u.username)}">${t('resetPw')}</button>${u.username !== S.user.username ? `<button class="btn sm danger" data-udel="${esc(u.username)}">${t('del')}</button>` : ''}</div></td></tr>`; }).join('')}
       </tbody></table></div></article>
@@ -1029,7 +1124,7 @@ function vUsers() {
         <label>${t('username')}<input class="in" id="nuUser" autocapitalize="none" spellcheck="false" required></label>
         <label>${t('password')}<input class="in" id="nuPass" type="text" required></label>
         <label>${t('fullNameOpt')}<input class="in" id="nuName"></label>
-        <label>${t('role')}<select id="nuRole"><option value="user">${t('roleUser')}</option><option value="admin">${t('roleAdmin')}</option></select></label>
+        <label>${t('role')}<select id="nuRole"><option value="user">${t('roleUser')}</option><option value="ketoan">${t('roleAcc')}</option><option value="admin">${t('roleAdmin')}</option></select></label>
         <p class="hint">${t('regHint')}</p>
         <button class="btn primary">${t('register')}</button><p class="err" id="nuErr"></p>
       </form></article>
@@ -1075,7 +1170,7 @@ function bindUsers() {
 
 /* ====== CÀI ĐẶT ====== */
 function vSettings() {
-  return `<section class="hero slim"><div class="wrap"><div class="ctx" style="padding-bottom:4px"></div><h1>${t('settingsTitle')}</h1><p class="lead">${t('loggedAs', { n: esc(S.user.name), u: esc(S.user.username), r: isAdmin() ? t('roleAdmin') : t('roleUser') })}</p></div></section>
+  return `<section class="hero slim"><div class="wrap"><div class="ctx" style="padding-bottom:4px"></div><h1>${t('settingsTitle')}</h1><p class="lead">${t('loggedAs', { n: esc(S.user.name), u: esc(S.user.username), r: roleName(S.user.role) })}</p></div></section>
   <section class="wrap grid">
     <article class="card"><header class="ch"><h2>${t('profile')}</h2></header><form class="form" id="fProf">
       <label>${t('fullName')}<input class="in" id="pfName" value="${esc(S.user.name)}"></label>
@@ -1106,7 +1201,7 @@ function bindSettings() {
   };
   document.getElementById('reload').onclick = async () => { try { await loadData(); renderView(); toast(t('reloaded')); } catch (x) { toast(errText(x)); } };
   const rd = document.getElementById('resetDemo');
-  if (rd) rd.onclick = async () => { if (await ask(t('resetDemo') + '?', t('resetDemoMsg'), t('restore'), true)) { store.set('ct_demo_db_v4', null); store.set('ct_token', null); location.reload(); } };
+  if (rd) rd.onclick = async () => { if (await ask(t('resetDemo') + '?', t('resetDemoMsg'), t('restore'), true)) { store.set('ct_demo_db_v6', null); store.set('ct_token', null); location.reload(); } };
   document.getElementById('logout').onclick = () => logout();
 }
 

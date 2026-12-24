@@ -82,6 +82,46 @@ button{cursor:pointer}
 .acchint{background:#fff1d6;color:#5c3d00;border-radius:10px;padding:10px 12px;margin-top:12px}
 .role.ketoan{background:#e3ecff;color:#1d3f8a}
 @media (max-width:600px){.aprow{grid-template-columns:28px minmax(0,1fr)}.aprow .ra{grid-column:1/-1;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.apbtn{margin:0}}
+/* docs tab */
+.figs.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.snaps{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.snap{border:0;border-radius:16px;padding:18px;text-align:left;display:grid;gap:2px;min-height:76px}
+.snap b{font:700 18px "Inter Tight",Inter,sans-serif}.snap span{font-size:14px;opacity:.85}
+.snap.a{background:var(--coral);color:#2a0d07}.snap.b{background:var(--lime);color:#00463c}
+.grid.dgrid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.grid.dgrid .span2{grid-column:auto}
+.dtbl td{vertical-align:middle;font-size:14px}.dtbl td:first-child{min-width:200px}
+.dgrp td{background:var(--soft);font-weight:600;color:var(--ink)}
+.ditem{cursor:pointer}.ditem:hover td{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+.ditem.sel td{background:color-mix(in srgb,var(--inc) 10%,var(--card))}.ditem.sel td:first-child{box-shadow:inset 3px 0 0 var(--pri)}
+.dk{font-size:11px;font-weight:600;padding:2px 7px;border-radius:6px;white-space:nowrap}.dk.luong{background:#e3ecff;color:#1d3f8a}.dk.hoadon{background:#fff1d6;color:#8a5a00}
+.pbar{display:inline-block;width:80px;height:7px;border-radius:4px;background:var(--soft);overflow:hidden;vertical-align:middle;margin-right:6px}.pbar i{display:block;height:100%}
+.pbar.big{display:block;width:100%;height:10px;margin:14px 0 6px}
+.pt{font-size:12.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.dst{font-weight:600;font-size:13px;white-space:nowrap}.dst.ok,b.ok{color:var(--inc)}.dst.wa,b.wa{color:#b07600}.dst.no,b.no{color:var(--exp)}.dst.na{color:var(--muted);font-weight:500}
+.dsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--soft);border-radius:12px;padding:10px 6px;text-align:center;margin-bottom:8px}
+.dsum div{display:grid;gap:2px}.dsum span{font-size:12px;color:var(--muted)}.dsum b{font-variant-numeric:tabular-nums}
+.plist{list-style:none;margin:0;padding:0}.plist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.plist li:first-child{border:0}
+.plist li.empty{display:block}.pn b,.pn span{display:block}.pn span{font-size:12.5px;color:var(--muted)}
+.pf{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.fc{height:32px;padding:0 10px;border-radius:8px;font-size:12.5px;font-weight:600;background:var(--card);white-space:nowrap}
+.fc.y{border:1px solid var(--inc);color:var(--inc);background:color-mix(in srgb,var(--inc) 10%,var(--card))}.fc.n{border:1px dashed var(--exp);color:var(--exp)}
+.ic{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+.dact{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ithumb{background:var(--soft);border-radius:12px;display:grid;place-items:center;max-height:190px;overflow:hidden;margin-bottom:10px}.ithumb img{max-width:100%;max-height:190px;object-fit:contain}
+.pdfi{padding:18px;text-align:center;font-weight:600}.pdfi small{display:block;font-weight:400;color:var(--muted)}
+.iopts{display:grid;gap:6px}.iopt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:11px;padding:9px 11px;cursor:pointer;font-size:14px}
+.iopt.hid{display:none}.iopt:has(input:checked){border:2px solid var(--pri);background:color-mix(in srgb,var(--inc) 8%,var(--card))}.iopt input{width:18px;height:18px;accent-color:var(--pri)}
+.sug{font-style:normal;font-size:11px;background:var(--lime);color:#00463c;border-radius:6px;padding:1px 6px;font-weight:600;margin-left:6px}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:10px}.slot{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px;justify-items:center;text-align:center;font-weight:600;font-size:14px}
+.slot img{max-width:100%;max-height:140px;border-radius:8px}.slot .miss{color:var(--muted);font-style:normal;height:40px;display:grid;place-items:center}
+.done{text-align:center}.done .ck{width:68px;height:68px;border-radius:50%;background:var(--inc);color:#fff;font-size:36px;line-height:68px;margin:6px auto 12px}.donel{display:flex;justify-content:space-between;font-size:14px}
+.fview{min-height:200px;display:grid;gap:10px}.fview img{max-width:100%;border-radius:10px}.fview iframe{width:100%;height:65vh;border:0;border-radius:10px;background:#fff}
+.pchk{display:flex;flex-wrap:wrap;gap:4px 18px}.pchk .chk{margin-top:6px}.pchk.codes{display:grid;gap:0;margin-top:4px;max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:2px 10px 8px}
+.pcn{color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ql{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:900px){.grid.dgrid{grid-template-columns:minmax(0,1fr)}.figs.four{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.snaps{grid-template-columns:1fr}.dtbl thead{display:none}.dtbl tr.ditem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 6px;border-bottom:1px solid var(--line)}
+.dtbl tr.ditem td{border:0;padding:0}.dtbl tr.ditem td:nth-child(2){display:none}.dtbl tr.ditem td:nth-child(3){text-align:right}.dtbl tr.dgrp td{padding:8px 6px}.dtbl td:first-child{min-width:0}.slots{grid-template-columns:1fr}.dtbl tr.ditem.sel{background:color-mix(in srgb,var(--inc) 10%,var(--card));box-shadow:inset 3px 0 0 var(--pri)}.dtbl tr.ditem.sel td{background:none;box-shadow:none}.figs.four{grid-template-columns:1fr 1fr}.figs.four .fig-i:last-child{grid-column:auto}}
 /* top bar */
 .top{background:var(--brand);color:#fff;position:sticky;top:0;z-index:20}
 .top-in{display:flex;align-items:center;gap:16px;height:64px}
@@ -549,7 +589,7 @@ const Local = (() => {
   }
   let db = store.get('ct_demo_db_v6') || seed();
   const save = () => store.set('ct_demo_db_v6', db);
-  const pub = u => ({ username: u.username, name: u.name, role: u.role, created: u.created });
+  const pub = u => ({ username: u.username, name: u.name, role: u.role, created: u.created, perms: u.perms || '' });
   const auth = tk => { if (!tk) throw Error('login_required'); const u = db.users.find(x => 'demo.' + x.username === tk); if (!u) throw Error('bad_session'); return u; };
   const admin = p => { const u = auth(p.token); if (u.role !== 'admin') throw Error('admin_only'); return u; };
   const checkPw = p => { if (String(p || '').length < 6) throw Error('short_pw'); };
@@ -579,6 +619,7 @@ const Local = (() => {
     addMany(p) { return { tx: p.items.map(it => A.saveTx({ token: p.token, tx: it }).tx) }; },
     deleteTx(p) { const u = auth(p.token), i = db.tx.findIndex(x => x.id === p.id); if (i < 0) throw Error('tx_not_found'); if (u.role !== 'admin' && db.tx[i].username !== u.username) throw Error('no_perm'); if (u.role !== 'admin' && db.tx[i].status === 'approved') throw Error('locked_tx'); db.tx.splice(i, 1); save(); return {}; },
     listUsers(p) { admin(p); return { users: db.users.map(pub) }; },
+    setPerms(p) { admin(p); const u = db.users.find(x => x.username === norm(p.username)); if (!u) throw Error('user_not_found'); u.perms = JSON.stringify({ tabs: (p.perms.tabs || []).filter(x => ['home', 'tx', 'report', 'docs'].includes(x)), docs: (p.perms.docs || []).map(String) }); save(); return { user: pub(u) }; },
     approveTx(p) { const me = admin(p), ids = [].concat(p.ids || p.id || []), st = p.decision === 'rejected' ? 'rejected' : 'approved', ts = nowLocal(); const out = [];
       ids.forEach(id => { const x = db.tx.find(y => y.id === id); if (!x) throw Error('tx_not_found'); Object.assign(x, { status: st, approved_by: me.username, approved_at: ts }); out.push(x); }); save(); return { tx: out }; },
     createUser(p) { admin(p); return { user: pub(newUser(p, ['admin', 'ketoan'].includes(p.role) ? p.role : 'user')) }; },
@@ -629,6 +670,7 @@ const I = {
   cog: '<svg viewBox="0 0 24 24"><path d="M4 6h9m4 0h3M4 12h3m4 0h9M4 18h11m4 0h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>',
   report: '<svg viewBox="0 0 24 24"><path d="M12 3v9h9"/><path d="M20.5 15.5A9 9 0 1 1 8.5 3.7"/></svg>',
   more: '<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>',
+  doc: '<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
   check: '<svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>',
   logout: '<svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg>',
   plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'
@@ -689,11 +731,12 @@ function renderLogin(mode = 'login', msg = '') {
       p.name = document.getElementById('aName').value;
     }
     btn.disabled = true; err.textContent = '';
-    try { const r = await api(reg ? 'register' : 'login', p); S.token = r.token; S.user = r.user; store.set('ct_token', r.token); lastAct = Date.now(); touch(); await loadData(); S.view = 'home'; renderApp(); }
+    try { const r = await api(reg ? 'register' : 'login', p); S.token = r.token; S.user = r.user; store.set('ct_token', r.token); lastAct = Date.now(); touch(); await loadData(); S.view = tabsOf(S.user).find(k => k !== 'settings') || 'settings'; renderApp(); }
     catch (x) { err.textContent = errText(x); btn.disabled = false; }
   };
 }
 async function loadData() {
+  if (S.doc) S.doc = { month: '', items: [], people: [], inv: [], sel: '', note: '' };
   const r = await api('listTx');
   S.tx = (r.tx || []).map(normTx);
   S.users = isAdmin() ? (await api('listUsers')).users : [S.user];
@@ -702,17 +745,20 @@ async function loadData() {
 
 /* ====== KHUNG APP ====== */
 function renderApp() {
-  const nav = [['home', t('nav_home'), I.home], ['tx', t('nav_tx'), I.list], ['report', t('nav_report'), I.report], ...(isAdmin() ? [['approve', t('nav_approve') + (pendingTx().length ? ` <em class="cnt">${pendingTx().length}</em>` : ''), I.check], ['users', t('nav_users'), I.users]] : []), ['settings', t('nav_settings'), I.cog]];
+  const apl = t('nav_approve') + (pendingTx().length ? ` <em class="cnt">${pendingTx().length}</em>` : '');
+  const NAV = { home: [t('nav_home'), I.home], tx: [t('nav_tx'), I.list], report: [t('nav_report'), I.report], approve: [apl, I.check], docs: [t('nav_docs'), I.doc], users: [t('nav_users'), I.users], settings: [t('nav_settings'), I.cog] };
+  const nav = ['home', 'tx', 'report', 'approve', 'docs', 'users', 'settings'].filter(canTab).map(k => [k, ...NAV[k]]);
   const navBtns = nav.map(n => `<button data-nav="${n[0]}" class="${S.view === n[0] ? 'on' : ''}" aria-label="${n[1].replace(/<[^>]+>/g, '')}">${n[2]}<span>${n[1]}</span></button>`).join('');
   const mb = (k, l, ic, on) => `<button data-nav="${k}" class="${on ? 'on' : ''}" aria-label="${l.replace(/<[^>]+>/g, '')}">${ic}<span>${l}</span></button>`;
-  const mNav = mb('home', t('nav_home'), I.home, S.view === 'home') + mb('tx', t('nav_tx'), I.list, S.view === 'tx') +
-    `<button class="mid" data-add aria-label="${t('addTx')}">${I.plus}</button>` + mb('report', t('nav_report'), I.report, S.view === 'report') +
-    (isAdmin() ? mb('approve', t('nav_approve') + (pendingTx().length ? ` <em class="cnt">${pendingTx().length}</em>` : ''), I.check, S.view === 'approve') : '') +
-    mb('settings', t('nav_more'), I.more, S.view === 'settings' || S.view === 'users');
+  const prim = ['home', 'tx', 'docs', 'report', 'approve'].filter(canTab).slice(0, 4), canAdd = canTab('tx') || canTab('home');
+  const mbtn = k => mb(k, NAV[k][0], NAV[k][1], S.view === k);
+  const half = Math.ceil(prim.length / 2);
+  const mNav = prim.slice(0, half).map(mbtn).join('') + (canAdd ? `<button class="mid" data-add aria-label="${t('addTx')}">${I.plus}</button>` : '') + prim.slice(half).map(mbtn).join('') +
+    mb('settings', t('nav_more') + (isAdmin() && pendingTx().length && !prim.includes('approve') ? ` <em class="cnt">${pendingTx().length}</em>` : ''), I.more, S.view === 'settings' || (!prim.includes(S.view)));
   app.innerHTML = `<header class="top"><div class="wrap top-in">
     <div class="logo">${LOGO}<span>${t('appName')}</span>${DEMO ? '<em class="pill">Demo</em>' : ''}</div>
     <nav class="tabs">${navBtns}</nav>
-    <button class="btn lime add-d" data-add>+ ${t('addTx')}</button>
+    ${canAdd ? `<button class="btn lime add-d" data-add>+ ${t('addTx')}</button>` : '<span class="add-d" style="margin-left:auto"></span>'}
     ${langSwitch()}
     <button class="out" data-logout title="${t('logout')}" aria-label="${t('logout')}">${I.logout}<span>${t('logout')}</span></button>
   </div></header>
@@ -725,9 +771,10 @@ function renderView() {
   const v = document.getElementById('view'); if (!v) return;
   if (ro) { ro.disconnect(); ro = null; }
   tip.hidden = true;
-  if ((S.view === 'users' || S.view === 'approve') && !isAdmin()) S.view = 'home';
+  if (!canTab(S.view)) S.view = tabsOf(S.user).find(k => k !== 'settings') || 'settings';
   if (!S.rp.anchor) { const td = nowLocal().slice(0, 10); S.rp = { mode: 'month', anchor: td, from: td.slice(0, 8) + '01', to: td }; }
-  v.innerHTML = { home: vHome, tx: vTx, report: vReport, approve: vApprove, users: vUsers, settings: vSettings }[S.view]();
+  if (S.view === 'docs' && S.doc.month !== S.month) { v.innerHTML = `<div class="loading" style="min-height:50vh">${t('loading')}</div>`; loadDocs().then(renderView).catch(e => { S.doc.month = S.month; S.doc.items = []; toast(errText(e)); renderView(); }); return; }
+  v.innerHTML = { home: vHome, tx: vTx, report: vReport, approve: vApprove, docs: vDocs, users: vUsers, settings: vSettings }[S.view]();
   if (S.view === 'home') { ro = new ResizeObserver(() => { drawCum(); drawTrend(); }); ['chCum', 'chTrend'].forEach(id => ro.observe(document.getElementById(id))); }
   if (S.view === 'report') { bindReport(); const c = document.getElementById('chRep'); if (c) { ro = new ResizeObserver(drawReport); ro.observe(c); } }
   if (S.view === 'tx') { bindTx(); renderTxList(); }
@@ -1117,7 +1164,7 @@ function vUsers() {
       <div class="tblw"><table class="tbl stack"><thead><tr><th>${t('fullName')}</th><th>${t('username')}</th><th>${t('role')}</th><th class="r">${t('inc')}</th><th class="r">${t('exp')}</th><th class="r">${t('nTxShort')}</th><th></th></tr></thead><tbody>
       ${S.users.map(u => { const T = S.tx.filter(x => x.username === u.username && x.datetime.startsWith(m)); return `<tr><td><b>${esc(u.name)}</b></td><td>${esc(u.username)}</td><td><span class="role ${u.role}">${u.role === 'user' ? t('regular') : roleName(u.role)}</span></td>
         <td class="r thu">${fmt(sum(T, 'thu'))}</td><td class="r chi">${fmt(sum(T, 'chi'))}</td><td class="r">${S.tx.filter(x => x.username === u.username).length}</td>
-        <td><div class="acts"><button class="btn sm ghost" data-uview="${esc(u.username)}">${t('viewBtn')}</button><button class="btn sm ghost" data-ureset="${esc(u.username)}">${t('resetPw')}</button>${u.username !== S.user.username ? `<button class="btn sm danger" data-udel="${esc(u.username)}">${t('del')}</button>` : ''}</div></td></tr>`; }).join('')}
+        <td><div class="acts"><button class="btn sm ghost" data-uview="${esc(u.username)}">${t('viewBtn')}</button>${u.role !== 'admin' ? `<button class="btn sm ghost" data-uperm="${esc(u.username)}">${t('permsBtn')}</button>` : ''}<button class="btn sm ghost" data-ureset="${esc(u.username)}">${t('resetPw')}</button>${u.username !== S.user.username ? `<button class="btn sm danger" data-udel="${esc(u.username)}">${t('del')}</button>` : ''}</div></td></tr>`; }).join('')}
       </tbody></table></div></article>
     <article class="card"><header class="ch"><h2>${t('newUser')}</h2></header>
       <form class="form" id="fNewU" novalidate>
@@ -1172,6 +1219,7 @@ function bindUsers() {
 function vSettings() {
   return `<section class="hero slim"><div class="wrap"><div class="ctx" style="padding-bottom:4px"></div><h1>${t('settingsTitle')}</h1><p class="lead">${t('loggedAs', { n: esc(S.user.name), u: esc(S.user.username), r: roleName(S.user.role) })}</p></div></section>
   <section class="wrap grid">
+    <article class="card qlinks"><header class="ch"><h2>${t('goTo')}</h2></header><div class="ql">${['home', 'tx', 'report', 'docs', 'approve', 'users'].filter(canTab).map(k => `<button class="btn ghost" data-nav="${k}">${{ home: t('nav_home'), tx: t('nav_tx'), report: t('nav_report'), docs: t('nav_docs'), approve: t('nav_approve') + (pendingTx().length ? ' (' + pendingTx().length + ')' : ''), users: t('nav_users') }[k]}</button>`).join('')}</div></article>
     <article class="card"><header class="ch"><h2>${t('profile')}</h2></header><form class="form" id="fProf">
       <label>${t('fullName')}<input class="in" id="pfName" value="${esc(S.user.name)}"></label>
       <label>${t('currency')}<select id="pfCur">${[['USD', 'USD – $'], ['HTG', 'HTG – Gourde'], ['VND', 'VND – ₫'], ['EUR', 'EUR – €']].map(([k, l]) => `<option value="${k}" ${S.cur === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
@@ -1205,6 +1253,414 @@ function bindSettings() {
   document.getElementById('logout').onclick = () => logout();
 }
 
+/* ====== CHỨNG TỪ: HÓA ĐƠN + BỘ KÝ NHẬN LƯƠNG/CCCD (admin + kế toán) ====== */
+Object.assign(L.vi, {
+  nav_docs: 'Chứng từ', docsTitle: 'Kiểm soát chứng từ chi phí hằng tháng', docsLead: 'Mục lương cần đủ bộ giấy ký nhận tiền + CCCD từng người; mục chi phí cần đủ hóa đơn bằng số tiền của mục.',
+  dTotal: 'Tổng tiền các mục', dCovered: 'Đã có chứng từ', dMissing: 'Còn thiếu chứng từ', dDone: 'Mục đã đủ',
+  snapInv: 'Chụp hóa đơn', snapInvSub: 'hoặc chọn ảnh / PDF', snapSet: 'Tải bộ ký nhận lương', snapSetSub: 'giấy ký nhận + CCCD người nhận',
+  dItems: 'Danh mục chi', dReq: 'Yêu cầu', dProg: 'Tiến độ', dStatus: 'Trạng thái', kLuong: 'Ký nhận + CCCD', kHd: 'Hóa đơn',
+  stOk: '✓ Đủ', stWhenNeed: 'Khi phát sinh', stNoList: 'Chưa có danh sách', stMissPeople: 'Thiếu {n} người', stMissAmt: 'Thiếu {x}', stOver: 'Đủ · vượt {x}', stDiff: 'Đủ giấy tờ · lệch {x}', stHasInv: '{n} hóa đơn',
+  nPeople: '{a}/{b} người', addItem: '+ Thêm mục', editItem: 'Sửa mục', delItem: 'Xóa mục', itemCode: 'Mã mục', itemName: 'Nội dung', itemGroup: 'Nhóm', itemKind: 'Loại chứng từ',
+  qty: 'Số lượng', price: 'Đơn giá', days: 'Số ngày', fixedAmt: 'Hoặc số tiền cố định', unit: 'Đơn vị', amountAuto: 'Số tiền = số lượng × đơn giá × số ngày (để 0 nếu khi phát sinh)',
+  grp1: '1. Nhân công trả theo ngày', grp2: '2. Chi phí chung', grp3: '3. Máy phát, xe tải Natcom', grpOther: 'Khác',
+  people: 'Danh sách nhận lương', addPerson: '+ Thêm người', editPerson: 'Sửa người nhận', delPerson: 'Xóa người', personName: 'Họ tên người nhận', idNo: 'Số CCCD (không bắt buộc)', rate: 'Tiền công/ngày',
+  receipt: 'Ký nhận', cccd: 'CCCD', peopleTotal: 'Tổng lương danh sách', itemAmt: 'Số tiền của mục', invTotal: 'Tổng hóa đơn', missing: 'Còn thiếu',
+  invoices: 'Hóa đơn', addInv: '+ Thêm hóa đơn', invNo: 'Số hóa đơn', invDate: 'Ngày hóa đơn', seller: 'Nơi bán', which: 'Thêm hóa đơn này vào mục nào?', whichHint: 'Chỉ hiện mục cần hóa đơn, mục còn thiếu lên đầu',
+  suggested: 'Gợi ý', doneItems: 'Mục đã đủ ({n})', saveTo: 'Lưu vào mục {c}', afterSave: 'Sau khi lưu: {a} / {b}', savedInv: 'Đã lưu hóa đơn {n}', savedInvTo: 'vào mục {c} · {name}',
+  snapNext: 'Chụp hóa đơn tiếp', backList: 'Xem danh sách mục', dupInv: 'Hóa đơn {n} của {s} đã được nhập ở mục {c}. Bấm lưu lần nữa nếu vẫn muốn lưu.', needFile: 'Cần chụp hoặc chọn file',
+  setTitle: 'Bộ ký nhận lương', pickItem: 'Mục lương', pickPerson: 'Người nhận', chooseFile: '📷 Chụp / chọn', replace: 'Chụp lại', setSaved: 'Đã lưu bộ chứng từ của {n}', noPeople: 'Mục này chưa có người nhận. Thêm người trước.',
+  needOneFile: 'Chụp ít nhất giấy ký nhận hoặc CCCD', uploading: 'Đang tải lên…', view: 'Xem', delInvQ: 'Xóa hóa đơn này?', delPersonQ: 'Xóa người này và giấy tờ đã tải?', delItemQ: 'Xóa mục này?',
+  itemHasDocs: 'Mục còn người nhận hoặc hóa đơn, xóa chúng trước', noItems: 'Tháng này chưa có danh mục', createFrom: 'Tạo từ tháng {m}', createAnnex: 'Tạo theo phụ lục mẫu', copiedFrom: 'Đã chép danh mục và danh sách người từ {m} · ảnh chứng từ cần tải mới',
+  fileBig: 'File quá lớn (tối đa 10 MB)', docsOnly: 'Chỉ admin và kế toán dùng được tab này', pdfFile: 'File PDF', openPdf: 'Mở PDF', selectItem: 'Bấm một mục bên trái để xem chi tiết', kLuongShort: 'Lương', kHdShort: 'HĐ'
+});
+Object.assign(L.en, {
+  nav_docs: 'Documents', docsTitle: 'Monthly expense document control', docsLead: 'Wage items need a signed receipt + ID card for each person; expense items need invoices adding up to the item amount.',
+  dTotal: 'Total of items', dCovered: 'Documented', dMissing: 'Missing documents', dDone: 'Items complete',
+  snapInv: 'Snap invoice', snapInvSub: 'or choose image / PDF', snapSet: 'Upload wage set', snapSetSub: 'signed receipt + recipient ID card',
+  dItems: 'Expense items', dReq: 'Requires', dProg: 'Progress', dStatus: 'Status', kLuong: 'Receipt + ID', kHd: 'Invoice',
+  stOk: '✓ Complete', stWhenNeed: 'When needed', stNoList: 'No list yet', stMissPeople: '{n} people missing', stMissAmt: 'Missing {x}', stOver: 'Complete · over by {x}', stDiff: 'Docs complete · differs by {x}', stHasInv: '{n} invoices',
+  nPeople: '{a}/{b} people', addItem: '+ Add item', editItem: 'Edit item', delItem: 'Delete item', itemCode: 'Item code', itemName: 'Description', itemGroup: 'Group', itemKind: 'Document type',
+  qty: 'Quantity', price: 'Unit price', days: 'Days', fixedAmt: 'Or fixed amount', unit: 'Unit', amountAuto: 'Amount = quantity × unit price × days (0 if only when needed)',
+  grp1: '1. Labor paid by the day', grp2: '2. General expenses', grp3: '3. Generator, Natcom truck', grpOther: 'Other',
+  people: 'Wage recipients', addPerson: '+ Add person', editPerson: 'Edit recipient', delPerson: 'Delete person', personName: 'Recipient name', idNo: 'ID number (optional)', rate: 'Pay per day',
+  receipt: 'Receipt', cccd: 'ID card', peopleTotal: 'Total wages in list', itemAmt: 'Item amount', invTotal: 'Invoice total', missing: 'Missing',
+  invoices: 'Invoices', addInv: '+ Add invoice', invNo: 'Invoice no.', invDate: 'Invoice date', seller: 'Seller', which: 'Which item is this invoice for?', whichHint: 'Only items needing invoices; most missing first',
+  suggested: 'Suggested', doneItems: 'Complete items ({n})', saveTo: 'Save to item {c}', afterSave: 'After saving: {a} / {b}', savedInv: 'Invoice {n} saved', savedInvTo: 'to item {c} · {name}',
+  snapNext: 'Snap next invoice', backList: 'Back to items', dupInv: 'Invoice {n} from {s} is already in item {c}. Press save again to keep it anyway.', needFile: 'Take or choose a file',
+  setTitle: 'Wage document set', pickItem: 'Wage item', pickPerson: 'Recipient', chooseFile: '📷 Snap / choose', replace: 'Retake', setSaved: 'Saved documents for {n}', noPeople: 'This item has no recipients yet. Add a person first.',
+  needOneFile: 'Snap at least the receipt or the ID card', uploading: 'Uploading…', view: 'View', delInvQ: 'Delete this invoice?', delPersonQ: 'Delete this person and uploaded documents?', delItemQ: 'Delete this item?',
+  itemHasDocs: 'The item still has people or invoices; delete them first', noItems: 'No items for this month yet', createFrom: 'Create from {m}', createAnnex: 'Create from template annex', copiedFrom: 'Copied items and people from {m} · document photos must be uploaded again',
+  fileBig: 'File too large (max 10 MB)', docsOnly: 'Only admins and accountants can use this tab', pdfFile: 'PDF file', openPdf: 'Open PDF', selectItem: 'Select an item on the left to see details', kLuongShort: 'Wage', kHdShort: 'Inv'
+});
+Object.assign(L.ht, {
+  nav_docs: 'Dokiman', docsTitle: 'Kontwòl dokiman depans chak mwa', docsLead: 'Atik salè bezwen resi siyen + kat idantite chak moun; atik depans bezwen fakti ki rive nan montan atik la.',
+  dTotal: 'Total atik yo', dCovered: 'Gen dokiman', dMissing: 'Dokiman ki manke', dDone: 'Atik konplè',
+  snapInv: 'Pran foto fakti', snapInvSub: 'oswa chwazi imaj / PDF', snapSet: 'Voye dosye salè', snapSetSub: 'resi siyen + kat idantite',
+  dItems: 'Atik depans', dReq: 'Bezwen', dProg: 'Pwogrè', dStatus: 'Eta', kLuong: 'Resi + ID', kHd: 'Fakti',
+  stOk: '✓ Konplè', stWhenNeed: 'Lè sa nesesè', stNoList: 'Pa gen lis', stMissPeople: 'Manke {n} moun', stMissAmt: 'Manke {x}', stOver: 'Konplè · depase {x}', stDiff: 'Dokiman konplè · diferans {x}', stHasInv: '{n} fakti',
+  nPeople: '{a}/{b} moun', addItem: '+ Ajoute atik', editItem: 'Modifye atik', delItem: 'Efase atik', itemCode: 'Kòd atik', itemName: 'Deskripsyon', itemGroup: 'Gwoup', itemKind: 'Kalite dokiman',
+  qty: 'Kantite', price: 'Pri inite', days: 'Jou', fixedAmt: 'Oswa montan fiks', unit: 'Inite', amountAuto: 'Montan = kantite × pri × jou (0 si sèlman lè sa nesesè)',
+  grp1: '1. Travayè peye pa jou', grp2: '2. Depans jeneral', grp3: '3. Jeneratè, kamyon Natcom', grpOther: 'Lòt',
+  people: 'Moun k ap resevwa salè', addPerson: '+ Ajoute moun', editPerson: 'Modifye moun', delPerson: 'Efase moun', personName: 'Non moun nan', idNo: 'Nimewo ID (si ou vle)', rate: 'Peman pa jou',
+  receipt: 'Resi', cccd: 'Kat ID', peopleTotal: 'Total salè lis la', itemAmt: 'Montan atik la', invTotal: 'Total fakti', missing: 'Manke',
+  invoices: 'Fakti', addInv: '+ Ajoute fakti', invNo: 'Nimewo fakti', invDate: 'Dat fakti', seller: 'Vandè', which: 'Fakti sa a pou ki atik?', whichHint: 'Sèlman atik ki bezwen fakti; sa ki manke plis anlè',
+  suggested: 'Sijesyon', doneItems: 'Atik konplè ({n})', saveTo: 'Anrejistre nan atik {c}', afterSave: 'Apre anrejistreman: {a} / {b}', savedInv: 'Fakti {n} anrejistre', savedInvTo: 'nan atik {c} · {name}',
+  snapNext: 'Pran pwochen fakti', backList: 'Retounen nan lis', dupInv: 'Fakti {n} de {s} deja nan atik {c}. Peze anrejistre ankò si ou vle kenbe l.', needFile: 'Pran oswa chwazi yon fichye',
+  setTitle: 'Dosye salè', pickItem: 'Atik salè', pickPerson: 'Moun', chooseFile: '📷 Foto / chwazi', replace: 'Refè', setSaved: 'Dokiman {n} anrejistre', noPeople: 'Atik sa a poko gen moun. Ajoute yon moun anvan.',
+  needOneFile: 'Pran omwen resi a oswa kat ID a', uploading: 'Ap voye…', view: 'Gade', delInvQ: 'Efase fakti sa a?', delPersonQ: 'Efase moun sa a ak dokiman li yo?', delItemQ: 'Efase atik sa a?',
+  itemHasDocs: 'Atik la gen moun oswa fakti toujou; efase yo anvan', noItems: 'Mwa sa a poko gen atik', createFrom: 'Kreye apati {m}', createAnnex: 'Kreye selon modèl', copiedFrom: 'Atik ak moun kopye soti {m} · foto dokiman yo dwe voye ankò',
+  fileBig: 'Fichye twò gwo (maks 10 MB)', docsOnly: 'Se sèlman admin ak kontab ki ka itilize paj sa a', pdfFile: 'Fichye PDF', openPdf: 'Louvri PDF', selectItem: 'Chwazi yon atik pou wè detay', kLuongShort: 'Salè', kHdShort: 'Fak'
+});
+Object.assign(L.vi.err, { inv_dup: 'Hóa đơn bị trùng', item_has_docs: 'Mục còn người nhận hoặc hóa đơn, xóa chúng trước', file_big: 'File quá lớn (tối đa 10 MB)', no_items: 'Tháng này chưa có danh mục', bad_code: 'Mã mục đã tồn tại hoặc không hợp lệ', no_file: 'Không tìm thấy file' });
+Object.assign(L.en.err, { inv_dup: 'Duplicate invoice', item_has_docs: 'The item still has people or invoices; delete them first', file_big: 'File too large (max 10 MB)', no_items: 'No items for this month yet', bad_code: 'Item code already exists or is invalid', no_file: 'File not found' });
+Object.assign(L.ht.err, { inv_dup: 'Fakti double', item_has_docs: 'Atik la gen moun oswa fakti toujou', file_big: 'Fichye twò gwo (maks 10 MB)', no_items: 'Mwa sa a poko gen atik', bad_code: 'Kòd atik la deja egziste oswa li pa valab', no_file: 'Nou pa jwenn fichye a' });
+
+const canDocs = () => canTab('docs');
+const DOC_ANNEX = [
+  { code: '1.1', grp: '1', kind: 'luong', name: 'Công nhân bốc xếp, sắp kệ, dọn kho (4 tổ, T2–T7)', unit: 'người', qty: 10, price: 750, days: 26 },
+  { code: '1.2', grp: '1', kind: 'luong', name: 'Vệ sinh xưởng, garage, nhà công vụ; bảo vệ, kiểm tra giấy tờ ra vào kho', unit: 'người', qty: 5, price: 700, days: 27 },
+  { code: '1.3', grp: '1', kind: 'luong', name: 'Hỗ trợ vệ sinh, sửa chữa vật tư; tháo lắp thiết bị trước/sau sửa', unit: 'người', qty: 1, price: 750, days: 24 },
+  { code: '1.4', grp: '1', kind: 'luong', name: 'Thuê làm thêm giờ (báo trước, lập bảng kê thực tế)', unit: 'người', qty: 0, price: 0, days: 0 },
+  { code: '2.1', grp: '2', kind: 'hoadon', name: 'Xăng xe nâng (2 xe)', unit: 'gal', qty: 2, price: 560, days: 26 },
+  { code: '2.2', grp: '2', kind: 'hoadon', name: 'Xăng xe nhỏ chở hàng lẻ, kiểm tra kho hằng tháng', unit: 'xe', amount: 15000 },
+  { code: '2.3', grp: '2', kind: 'hoadon', name: 'Nước uống (5 bình/ngày × 150 HTG)', unit: 'bình', qty: 5, price: 150, days: 27 },
+  { code: '2.4', grp: '2', kind: 'hoadon', name: 'Mua dụng cụ: găng tay, giấy vệ sinh, bút, sơn…', unit: 'cái', qty: 14, price: 1500, days: 1 },
+  { code: '2.5', grp: '2', kind: 'hoadon', name: 'Chi phí hành chính; nước tưới vườn, hồ (PCCC)', unit: 'tháng', amount: 30000 },
+  { code: '3.1', grp: '3', kind: 'hoadon', name: 'Dầu máy phát Dumez 47 kVA (theo dõi M&E)', unit: 'gal', amount: 0 }
+];
+const itemAmt = it => { const q = +it.qty || 0, p = +it.price || 0, d = +it.days || 0; return q && p && d ? q * p * d : +it.amount || 0; };
+const codeSort = (a, b) => String(a.code).localeCompare(String(b.code), undefined, { numeric: true });
+S.doc = { month: '', items: [], people: [], inv: [], sel: '', note: '' };
+
+/* --- demo backend cho chứng từ --- */
+const DocLocal = (() => {
+  const K = 'ct_demo_docs_v1';
+  let d = store.get(K) || { items: [], people: [], inv: [], files: {} };
+  const save = () => { try { localStorage.setItem(K, JSON.stringify(d)); } catch (e) { throw Error('file_big'); } };
+  const uid = () => 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const seedPeople = (m, it) => ['Jean Pierre', 'Marie Louis', 'Paul Joseph', 'Rose Charles', 'Jacques Michel', 'Anne Joseph', 'Pierre Noël', 'Lucie Saint', 'Marc Antoine', 'Nadia François'].slice(0, it.qty)
+    .forEach(n => d.people.push({ id: uid(), month: m, code: it.code, name: n, idno: '', days: it.days, rate: it.price, receipt: '', cccd: '' }));
+  function create(m, from) {
+    const src = from ? d.items.filter(x => x.month === from) : null;
+    (src && src.length ? src : DOC_ANNEX).forEach(it => d.items.push({ ...it, id: uid(), month: m, amount: it.amount || 0 }));
+    if (src && src.length) d.people.filter(p => p.month === from).forEach(p => d.people.push({ ...p, id: uid(), month: m, receipt: '', cccd: '' }));
+    else d.items.filter(x => x.month === m && x.kind === 'luong' && x.qty).forEach(it => seedPeople(m, it));
+  }
+  const prevWith = m => [...new Set(d.items.map(x => x.month))].filter(x => x < m).sort().pop() || '';
+  const A = {
+    docList(p) {
+      const m = p.month, has = d.items.some(x => x.month === m), from = prevWith(m); let copied = '';
+      if (!has && canEditDocs() && (p.create || m === curMonth() || m === addMonth(curMonth(), 1))) { create(m, from); copied = from || 'annex'; save(); }
+      const cs = docCodesOf(S.user), ok = x => x.month === m && (!cs || cs.includes(x.code));
+      return { items: d.items.filter(ok), people: d.people.filter(ok), invoices: d.inv.filter(ok), prev: canEditDocs() ? from : '', copied };
+    },
+    docSaveItem(p) { const it = p.item; if (it.id) { Object.assign(d.items.find(x => x.id === it.id), it); } else { if (d.items.some(x => x.month === it.month && x.code === it.code)) throw Error('bad_code'); it.id = uid(); d.items.push(it); } save(); return { item: d.items.find(x => x.id === it.id) }; },
+    docDeleteItem(p) { const it = d.items.find(x => x.id === p.id); if (d.people.some(x => x.month === it.month && x.code === it.code) || d.inv.some(x => x.month === it.month && x.code === it.code)) throw Error('item_has_docs'); d.items = d.items.filter(x => x.id !== p.id); save(); return {}; },
+    docSavePerson(p) { const x = p.person; if (x.id) Object.assign(d.people.find(y => y.id === x.id), x); else { x.id = uid(); x.receipt = ''; x.cccd = ''; d.people.push(x); } save(); return { person: d.people.find(y => y.id === x.id) }; },
+    docDeletePerson(p) { const x = d.people.find(y => y.id === p.id); [x.receipt, x.cccd].forEach(f => delete d.files[f]); d.people = d.people.filter(y => y.id !== p.id); save(); return {}; },
+    docUploadSet(p) { const x = d.people.find(y => y.id === p.id); ['receipt', 'cccd'].forEach(k => { if (p[k]) { delete d.files[x[k]]; const f = uid(); d.files[f] = p[k]; x[k] = f; } }); save(); return { person: x }; },
+    docAddInvoice(p) { const f = uid(); d.files[f] = p.file; const x = { ...p.inv, id: uid(), file: f, by: S.user.username, created: nowLocal() }; d.inv.push(x); save(); return { invoice: x }; },
+    docDeleteInvoice(p) { const x = d.inv.find(y => y.id === p.id); delete d.files[x.file]; d.inv = d.inv.filter(y => y.id !== p.id); save(); return {}; },
+    docGetFile(p) { const f = d.files[p.file]; if (!f) throw Error('no_file'); return { file: f }; }
+  };
+  return (a, p) => new Promise((res, rej) => setTimeout(() => { try { if (!canDocs()) throw Error('no_perm'); res(JSON.parse(JSON.stringify(A[a](p)))); } catch (e) { rej(e); } }, 120));
+})();
+const dapi = (a, p = {}) => DEMO ? DocLocal(a, p) : api(a, p);
+const normItem = x => ({ ...x, id: String(x.id), month: String(x.month), code: String(x.code), grp: String(x.grp || ''), kind: x.kind === 'luong' ? 'luong' : 'hoadon', qty: +x.qty || 0, price: +x.price || 0, days: +x.days || 0, amount: +x.amount || 0 });
+const normPerson = x => ({ ...x, id: String(x.id), code: String(x.code), days: +x.days || 0, rate: +x.rate || 0, receipt: String(x.receipt || ''), cccd: String(x.cccd || '') });
+const normInv = x => ({ ...x, id: String(x.id), code: String(x.code), amount: +x.amount || 0, inv_no: String(x.inv_no || ''), seller: String(x.seller || ''), inv_date: String(x.inv_date || '').slice(0, 10), file: String(x.file || '') });
+async function loadDocs(create) {
+  const r = await dapi('docList', { month: S.month, create: !!create });
+  S.doc = { ...S.doc, month: S.month, items: (r.items || []).map(normItem).sort(codeSort), people: (r.people || []).map(normPerson), inv: (r.invoices || []).map(normInv), prev: r.prev || '' };
+  if (r.copied) S.doc.note = r.copied === 'annex' ? '' : t('copiedFrom', { m: monthLabel(r.copied) });
+  if (!S.doc.items.some(x => x.code === S.doc.sel)) S.doc.sel = (S.doc.items[0] || {}).code || '';
+}
+
+/* --- tính trạng thái --- */
+function itemState(it) {
+  const amt = itemAmt(it);
+  if (it.kind === 'luong') {
+    const P = S.doc.people.filter(p => p.code === it.code), done = P.filter(p => p.receipt && p.cccd), tot = P.reduce((a, p) => a + p.days * p.rate, 0);
+    const covered = done.reduce((a, p) => a + p.days * p.rate, 0);
+    if (!P.length) return amt ? { cls: 'no', txt: t('stNoList'), frac: 0, covered: 0, amt, prog: t('nPeople', { a: 0, b: it.qty || 0 }) } : { cls: 'na', txt: t('stWhenNeed'), frac: 0, covered: 0, amt: 0, prog: '' };
+    const prog = t('nPeople', { a: done.length, b: P.length }), base = amt || tot;
+    if (done.length === P.length) {
+      const diff = amt ? tot - amt : 0;
+      return Math.abs(diff) > .5 ? { cls: 'wa', txt: t('stDiff', { x: fmtN(Math.abs(diff)) }), frac: 1, covered: Math.min(covered, base), amt: base, prog, ok: true } : { cls: 'ok', txt: t('stOk'), frac: 1, covered: base, amt: base, prog, ok: true };
+    }
+    return { cls: done.length / P.length >= .7 ? 'wa' : 'no', txt: t('stMissPeople', { n: P.length - done.length }), frac: done.length / P.length, covered: Math.min(covered, base), amt: base, prog };
+  }
+  const I = S.doc.inv.filter(x => x.code === it.code), s = I.reduce((a, x) => a + x.amount, 0);
+  if (!amt) return I.length ? { cls: 'ok', txt: t('stHasInv', { n: I.length }), frac: 1, covered: s, amt: s, prog: fmtN(s), ok: true } : { cls: 'na', txt: t('stWhenNeed'), frac: 0, covered: 0, amt: 0, prog: '' };
+  if (s >= amt - .5) return s > amt + .5 ? { cls: 'wa', txt: t('stOver', { x: fmtN(s - amt) }), frac: 1, covered: amt, amt, prog: fmtN(s), ok: true } : { cls: 'ok', txt: t('stOk'), frac: 1, covered: amt, amt, prog: fmtN(s), ok: true };
+  return { cls: s / amt >= .6 ? 'wa' : 'no', txt: t('stMissAmt', { x: fmtN(amt - s) }), frac: s / amt, covered: s, amt, prog: fmtN(s), missing: amt - s };
+}
+const fmtN = n => new Intl.NumberFormat(L[LANG].locale, { maximumFractionDigits: 2 }).format(Math.round((+n || 0) * 100) / 100);
+const grpName = g => ({ 1: t('grp1'), 2: t('grp2'), 3: t('grp3') })[g] || t('grpOther');
+const BARC = { ok: 'var(--inc)', wa: '#f2a600', no: 'var(--exp)', na: 'var(--line)' };
+
+/* --- giao diện --- */
+function vDocs() {
+  if (!canDocs()) return `<section class="wrap"><div class="card" style="margin-top:20px">${empty(t('docsOnly'))}</div></section>`;
+  const D = S.doc, items = D.items, st = items.map(itemState), need = st.filter(s => s.cls !== 'na');
+  const tot = st.reduce((a, s) => a + s.amt, 0), cov = st.reduce((a, s) => a + s.covered, 0), done = need.filter(s => s.ok).length;
+  const head = `<section class="hero"><div class="wrap">
+    <div class="ctx"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><div class="mpick"><button data-m="-1" aria-label="${t('prevMonth')}">‹</button><span>${monthLabel(S.month)}</span><button data-m="1" aria-label="${t('nextMonth')}">›</button></div>${S.month !== curMonth() ? `<button class="today" data-today>${t('thisMonth')}</button>` : ''}</div></div>
+    <h1>${t('docsTitle')}</h1><p class="lead" style="margin:6px 0 18px">${t('docsLead')}</p>
+    ${items.length ? `<div class="figs four">
+      <div class="fig-i"><div class="lbl">${t('dTotal')}</div><div class="num">${fmt(tot)}</div></div>
+      <div class="fig-i"><div class="lbl"><span class="dot inc"></span>${t('dCovered')}</div><div class="num">${fmt(cov)}</div></div>
+      <div class="fig-i"><div class="lbl"><span class="dot exp"></span>${t('dMissing')}</div><div class="num" style="color:#ffb4a6">${fmt(tot - cov)}</div></div>
+      <div class="fig-i"><div class="lbl">${t('dDone')}</div><div class="num">${done} / ${need.length}</div></div></div>` : ''}
+  </div></section>`;
+  if (!items.length) return head + `<section class="wrap"><div class="card" style="margin-top:20px;text-align:center;padding:36px">${empty(t('noItems'))}
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">${!canEditDocs() ? '' : D.prev ? `<button class="btn primary" data-dcreate>${t('createFrom', { m: monthLabel(D.prev) })}</button>` : `<button class="btn primary" data-dcreate>${t('createAnnex')}</button>`}</div></div></section>`;
+  const groups = [...new Set(items.map(x => x.grp))].sort();
+  const rows = groups.map(g => {
+    const G = items.filter(x => x.grp === g), gs = G.reduce((a, x) => a + itemAmt(x), 0);
+    return `<tr class="dgrp"><td colspan="5">${esc(grpName(g))}${gs ? ' · ' + fmtN(gs) : ''}</td></tr>` + G.map(it => { const s = itemState(it);
+      return `<tr class="ditem${it.code === D.sel ? ' sel' : ''}" data-dsel="${esc(it.code)}" tabindex="0"><td><b>${esc(it.code)}</b> ${esc(it.name)}</td><td><span class="dk ${it.kind}">${it.kind === 'luong' ? t('kLuong') : t('kHd')}</span></td>
+        <td class="r">${itemAmt(it) ? fmtN(itemAmt(it)) : '—'}</td><td>${s.cls === 'na' ? '' : `<span class="pbar"><i style="width:${Math.round(s.frac * 100)}%;background:${BARC[s.cls]}"></i></span><span class="pt">${esc(s.prog)}</span>`}</td><td class="dst ${s.cls}">${esc(s.txt)}</td></tr>`; }).join('');
+  }).join('');
+  return head + `<section class="wrap">
+    ${D.note ? `<div class="card fixbn" style="margin-top:20px"><div>${esc(D.note)}</div><button class="btn" data-dnote>OK</button></div>` : ''}
+    <div class="snaps"><button class="snap a" data-snapinv><b>📷 ${t('snapInv')}</b><span>${t('snapInvSub')}</span></button><button class="snap b" data-snapset><b>✍️ ${t('snapSet')}</b><span>${t('snapSetSub')}</span></button></div>
+    <div class="grid dgrid">
+      <article class="card span2"><header class="ch"><h2>${t('dItems')}</h2>${canEditDocs() ? `<button class="btn sm ghost" data-ditem="">${t('addItem')}</button>` : ''}</header>
+        <div class="tblw"><table class="tbl dtbl"><thead><tr><th>${t('itemName')}</th><th>${t('dReq')}</th><th class="r">${t('amount')}</th><th>${t('dProg')}</th><th>${t('dStatus')}</th></tr></thead><tbody>${rows}</tbody></table></div></article>
+      <article class="card" id="dDetail">${docDetail()}</article>
+    </div></section>`;
+}
+function docDetail() {
+  const it = S.doc.items.find(x => x.code === S.doc.sel); if (!it) return empty(t('selectItem'));
+  const s = itemState(it), amt = itemAmt(it);
+  const top = `<header class="ch"><h2>${esc(it.code)} · ${esc(it.name)}</h2>${canEditDocs() ? `<button class="btn sm ghost" data-ditem="${esc(it.id)}">${t('editItem')}</button>` : ''}</header>
+    <p class="hint" style="margin:-4px 0 12px">${it.qty && it.price && it.days ? `${fmtN(it.qty)} ${esc(it.unit || '')} × ${fmtN(it.price)} × ${fmtN(it.days)} = ` : ''}<b>${amt ? fmtN(amt) : t('stWhenNeed')}</b> · <span class="dst ${s.cls}">${esc(s.txt)}</span></p>`;
+  if (it.kind === 'luong') {
+    const P = S.doc.people.filter(p => p.code === it.code), tot = P.reduce((a, p) => a + p.days * p.rate, 0);
+    const chip = (p, k) => p[k] ? `<button class="fc y" data-dview="${esc(p[k])}">✓ ${k === 'receipt' ? t('receipt') : t('cccd')}</button>` : `<button class="fc n" data-dset="${esc(p.id)}">+ ${k === 'receipt' ? t('receipt') : t('cccd')}</button>`;
+    return top + `<div class="dsum"><div><span>${t('itemAmt')}</span><b>${amt ? fmtN(amt) : '—'}</b></div><div><span>${t('peopleTotal')}</span><b>${fmtN(tot)}</b></div><div><span>${t('dDone')}</span><b class="${s.cls}">${esc(s.prog || '0')}</b></div></div>
+      <ul class="plist">${P.map(p => `<li><div class="pn"><b>${esc(p.name)}</b><span>${fmtN(p.days)} × ${fmtN(p.rate)} = ${fmtN(p.days * p.rate)}${p.idno ? ' · ' + esc(p.idno) : ''}</span></div>
+        <div class="pf">${chip(p, 'receipt')}${chip(p, 'cccd')}<button class="ic" data-dperson="${esc(p.id)}" aria-label="${t('editPerson')}">✎</button></div></li>`).join('') || `<li class="empty">${t('noPeople')}</li>`}</ul>
+      <div class="dact"><button class="btn primary sm" data-dperson="">${t('addPerson')}</button>${P.length ? `<button class="btn ghost sm" data-snapset="${esc(it.code)}">✍️ ${t('snapSet')}</button>` : ''}</div>`;
+  }
+  const I = S.doc.inv.filter(x => x.code === it.code).sort((a, b) => a.inv_date.localeCompare(b.inv_date)), sm = I.reduce((a, x) => a + x.amount, 0);
+  return top + `<div class="dsum"><div><span>${t('itemAmt')}</span><b>${amt ? fmtN(amt) : '—'}</b></div><div><span>${t('invTotal')}</span><b class="ok">${fmtN(sm)}</b></div><div><span>${t('missing')}</span><b class="${amt > sm ? 'no' : 'ok'}">${amt > sm ? fmtN(amt - sm) : '0'}</b></div></div>
+    <ul class="plist">${I.map(x => `<li><div class="pn"><b>${t('invNo')} ${esc(x.inv_no)}${x.seller ? ' · ' + esc(x.seller) : ''}</b><span>${esc(x.inv_date)} · ${esc(uname(x.by))}</span></div>
+      <div class="pf"><b class="tnum">${fmtN(x.amount)}</b><button class="fc y" data-dview="${esc(x.file)}">📄 ${t('view')}</button><button class="ic" data-dinvdel="${esc(x.id)}" aria-label="${t('del')}">🗑</button></div></li>`).join('') || `<li class="empty">—</li>`}</ul>
+    <div class="dact"><button class="btn primary sm" data-snapinv="${esc(it.code)}">📷 ${t('addInv')}</button></div>`;
+}
+
+/* --- file: nén ảnh, đọc PDF --- */
+function pickFile(cb) {
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*,application/pdf'; inp.style.display = 'none';
+  inp.onchange = async () => { const f = inp.files[0]; inp.remove(); if (!f) return; try { cb(await readFile(f)); } catch (e) { toast(errText(e)); } };
+  document.body.appendChild(inp); inp.click();
+}
+function readFile(f) {
+  return new Promise((res, rej) => {
+    if (f.type === 'application/pdf') { if (f.size > 10e6) return rej(Error('file_big')); const r = new FileReader(); r.onload = () => res({ name: f.name, mime: f.type, data: r.result }); r.onerror = rej; r.readAsDataURL(f); return; }
+    const img = new Image(), url = URL.createObjectURL(f);
+    img.onload = () => { const max = DEMO ? 900 : 1700, k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res({ name: (f.name || 'anh').replace(/\.\w+$/, '') + '.jpg', mime: 'image/jpeg', data: c.toDataURL('image/jpeg', DEMO ? .6 : .82) }); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(Error('no_file')); }; img.src = url;
+  });
+}
+const thumb = f => f.mime === 'application/pdf' ? `<div class="pdfi">📄 ${t('pdfFile')}<small>${esc(f.name)}</small></div>` : `<img src="${f.data}" alt="">`;
+
+/* --- luồng chụp hóa đơn → chọn mục --- */
+function snapInvoice(code) { pickFile(f => openInvForm(f, code)); }
+function openInvForm(file, code, keep) {
+  const H = S.doc.items.filter(x => x.kind === 'hoadon'), st = Object.fromEntries(H.map(x => [x.code, itemState(x)]));
+  const open = H.filter(x => !st[x.code].ok).sort((a, b) => (st[b.code].missing || 0) - (st[a.code].missing || 0)), done = H.filter(x => st[x.code].ok);
+  const sellers = [...new Set(S.doc.inv.map(x => x.seller).filter(Boolean))];
+  const v = keep || { inv_no: '', inv_date: nowLocal().slice(0, 10), seller: '', amount: '', code: code || '' };
+  let sug = '';
+  const opt = (x, hide) => `<label class="iopt${hide ? ' hid' : ''}"><input type="radio" name="icode" value="${esc(x.code)}" ${v.code === x.code ? 'checked' : ''}><span><b>${esc(x.code)}</b> ${esc(x.name)}<em class="sug" data-sug="${esc(x.code)}" hidden>${t('suggested')}</em></span><span class="dst ${st[x.code].cls}">${esc(st[x.code].txt)}</span></label>`;
+  openModal(`<form class="sheet" id="fInv" novalidate><header><h2>${t('which')}</h2><button type="button" class="x" data-close aria-label="${t('close')}">×</button></header>
+    <div class="ithumb">${thumb(file)}</div><p class="hint">${t('whichHint')}</p>
+    <div class="iopts">${open.map(x => opt(x)).join('')}${done.length ? `<button type="button" class="link" id="iMore">${t('doneItems', { n: done.length })} ›</button>${done.map(x => opt(x, true)).join('')}` : ''}</div>
+    <div class="two" style="margin-top:12px"><label class="f">${t('invNo')}<input class="in" id="iNo" value="${esc(v.inv_no)}" autocomplete="off"></label><label class="f">${t('invDate')}<input class="in" id="iDate" type="date" value="${esc(v.inv_date)}"></label>
+    <label class="f">${t('seller')}<input class="in" id="iSeller" list="iSellers" value="${esc(v.seller)}" autocomplete="off"><datalist id="iSellers">${sellers.map(x => `<option value="${esc(x)}">`).join('')}</datalist></label><label class="f">${t('amount')} (${esc(S.cur)})<input class="in" id="iAmt" type="number" inputmode="decimal" step="0.01" min="0" value="${esc(v.amount)}"></label></div>
+    <p class="hint" id="iAfter" style="margin-top:10px"></p><p class="err" id="iErr"></p>
+    <footer><button type="button" class="btn ghost" data-close>${t('cancel')}</button><button class="btn primary" id="iSave">${t('saveTx')}</button></footer></form>`);
+  const $ = id => document.getElementById(id), cur = () => (modal.querySelector('input[name=icode]:checked') || {}).value || '';
+  let warned = '';
+  const upd = () => {
+    const c = cur(), it = S.doc.items.find(x => x.code === c); $('iSave').textContent = c ? t('saveTo', { c }) : t('saveTx');
+    if (it) { const sm = S.doc.inv.filter(x => x.code === c).reduce((a, x) => a + x.amount, 0) + (+$('iAmt').value || 0), amt = itemAmt(it);
+      $('iAfter').innerHTML = amt ? `${t('afterSave', { a: fmtN(sm), b: fmtN(amt) })} · <b class="${sm >= amt ? 'ok' : 'wa'}">${sm >= amt ? t('stOk') : t('stMissAmt', { x: fmtN(amt - sm) })}</b>` : ''; } else $('iAfter').textContent = '';
+  };
+  const suggest = () => {
+    const sl = $('iSeller').value.trim().toLowerCase(), last = [...S.doc.inv].reverse().find(x => x.seller.toLowerCase() === sl);
+    modal.querySelectorAll('[data-sug]').forEach(e => e.hidden = !last || e.dataset.sug !== last.code);
+    if (last && !cur() && last.code !== sug) { const r = modal.querySelector(`input[name=icode][value="${CSS.escape(last.code)}"]`); if (r) { r.checked = true; r.closest('.iopt').classList.remove('hid'); } sug = last.code; }
+    upd();
+  };
+  modal.querySelectorAll('input[name=icode]').forEach(r => r.onchange = () => { warned = ''; upd(); });
+  if ($('iMore')) $('iMore').onclick = () => { modal.querySelectorAll('.iopt.hid').forEach(e => e.classList.remove('hid')); $('iMore').remove(); };
+  if (v.code) { const r = modal.querySelector(`input[name=icode][value="${CSS.escape(v.code)}"]`); if (r) r.closest('.iopt').classList.remove('hid'); }
+  $('iAmt').oninput = upd; $('iSeller').oninput = suggest; $('iNo').oninput = () => { warned = ''; };
+  suggest();
+  $('fInv').onsubmit = async e => {
+    e.preventDefault(); const err = $('iErr'), btn = $('iSave');
+    const inv = { month: S.month, code: cur(), inv_no: $('iNo').value.trim(), inv_date: $('iDate').value, seller: $('iSeller').value.trim(), amount: Math.round(parseFloat($('iAmt').value) * 100) / 100 };
+    if (!inv.code) { err.textContent = t('pickItem'); return; }
+    if (!inv.inv_no) { err.textContent = t('invNo'); $('iNo').focus(); return; }
+    if (!(inv.amount > 0)) { err.textContent = errTextKey('bad_amount'); $('iAmt').focus(); return; }
+    const dup = S.doc.inv.find(x => x.inv_no.toLowerCase() === inv.inv_no.toLowerCase() && x.seller.toLowerCase() === inv.seller.toLowerCase());
+    const key = inv.inv_no + '|' + inv.seller;
+    if (dup && warned !== key) { warned = key; err.textContent = t('dupInv', { n: inv.inv_no, s: inv.seller || '—', c: dup.code }); return; }
+    btn.disabled = true; btn.textContent = t('uploading'); err.textContent = '';
+    try {
+      const r = await dapi('docAddInvoice', { inv, file: file });
+      S.doc.inv.push(normInv(r.invoice)); S.doc.sel = inv.code; closeModal(); renderView();
+      const it = S.doc.items.find(x => x.code === inv.code), s = itemState(it);
+      openModal(`<div class="sheet sm done"><div class="ck">✓</div><h2>${t('savedInv', { n: esc(inv.inv_no) })}</h2><p class="hint">${t('savedInvTo', { c: esc(it.code), name: esc(it.name) })}</p>
+        ${s.amt ? `<div class="pbar big"><i style="width:${Math.round(s.frac * 100)}%;background:${BARC[s.cls]}"></i></div><div class="donel"><span>${fmtN(S.doc.inv.filter(x => x.code === it.code).reduce((a, x) => a + x.amount, 0))} / ${fmtN(s.amt)}</span><b class="${s.cls}">${esc(s.txt)}</b></div>` : ''}
+        <footer><button class="btn ghost" data-close>${t('backList')}</button><button class="btn primary" id="iNext">📷 ${t('snapNext')}</button></footer></div>`);
+      document.getElementById('iNext').onclick = () => { closeModal(); snapInvoice(); };
+    } catch (x) { err.textContent = errText(x); btn.disabled = false; upd(); }
+  };
+}
+
+/* --- bộ ký nhận lương + CCCD --- */
+function openSetForm(code, pid) {
+  const LI = S.doc.items.filter(x => x.kind === 'luong' && S.doc.people.some(p => p.code === x.code));
+  if (!LI.length) { toast(t('noPeople')); return; }
+  let c = code && LI.some(x => x.code === code) ? code : (pid ? (S.doc.people.find(p => p.id === pid) || {}).code : '') || LI[0].code;
+  const files = { receipt: null, cccd: null };
+  const render = () => {
+    const P = S.doc.people.filter(p => p.code === c).sort((a, b) => (!!(a.receipt && a.cccd)) - (!!(b.receipt && b.cccd)));
+    if (!pid || !P.some(p => p.id === pid)) pid = (P.find(p => !(p.receipt && p.cccd)) || P[0]).id;
+    const p = P.find(x => x.id === pid);
+    const slot = k => `<div class="slot"><span>${k === 'receipt' ? t('receipt') : t('cccd')}</span>${files[k] ? thumb(files[k]) : p[k] ? `<button type="button" class="fc y" data-dview="${esc(p[k])}">✓ ${t('view')}</button>` : '<i class="miss">—</i>'}<button type="button" class="btn sm ${files[k] || p[k] ? 'ghost' : 'primary'}" data-slot="${k}">${files[k] || p[k] ? t('replace') : t('chooseFile')}</button></div>`;
+    openModal(`<form class="sheet" id="fSet" novalidate><header><h2>${t('setTitle')}</h2><button type="button" class="x" data-close aria-label="${t('close')}">×</button></header>
+      <div class="two"><label class="f">${t('pickItem')}<select id="sItem">${LI.map(x => `<option value="${esc(x.code)}" ${x.code === c ? 'selected' : ''}>${esc(x.code)} · ${esc(x.name)}</option>`).join('')}</select></label>
+      <label class="f">${t('pickPerson')}<select id="sPerson">${P.map(x => `<option value="${esc(x.id)}" ${x.id === pid ? 'selected' : ''}>${x.receipt && x.cccd ? '✓ ' : '• '}${esc(x.name)}</option>`).join('')}</select></label></div>
+      <p class="hint" style="margin:8px 0">${fmtN(p.days)} × ${fmtN(p.rate)} = <b>${fmtN(p.days * p.rate)}</b></p>
+      <div class="slots">${slot('receipt')}${slot('cccd')}</div><p class="err" id="sErr"></p>
+      <footer><button type="button" class="btn ghost" data-close>${t('cancel')}</button><button class="btn primary" id="sSave">${t('save')}</button></footer></form>`);
+    document.getElementById('sItem').onchange = e => { c = e.target.value; pid = ''; files.receipt = files.cccd = null; render(); };
+    document.getElementById('sPerson').onchange = e => { pid = e.target.value; files.receipt = files.cccd = null; render(); };
+    modal.querySelectorAll('[data-slot]').forEach(b => b.onclick = () => pickFile(f => { files[b.dataset.slot] = f; render(); }));
+    document.getElementById('fSet').onsubmit = async e => {
+      e.preventDefault(); const err = document.getElementById('sErr'), btn = document.getElementById('sSave');
+      if (!files.receipt && !files.cccd) { err.textContent = t('needOneFile'); return; }
+      btn.disabled = true; btn.textContent = t('uploading');
+      try { const r = await dapi('docUploadSet', { id: pid, receipt: files.receipt, cccd: files.cccd }), np = normPerson(r.person), i = S.doc.people.findIndex(x => x.id === np.id); S.doc.people[i] = np;
+        S.doc.sel = c; files.receipt = files.cccd = null; renderView(); toast(t('setSaved', { n: np.name }));
+        const next = S.doc.people.find(x => x.code === c && !(x.receipt && x.cccd)); if (next) { pid = next.id; render(); } else closeModal();
+      } catch (x) { err.textContent = errText(x); btn.disabled = false; btn.textContent = t('save'); }
+    };
+  };
+  render();
+}
+
+/* --- thêm / sửa mục, người --- */
+function openItemForm(id) {
+  const it = S.doc.items.find(x => x.id === id) || { month: S.month, code: '', grp: '2', kind: 'hoadon', name: '', unit: '', qty: 0, price: 0, days: 0, amount: 0 };
+  openModal(`<form class="sheet" id="fItem" novalidate><header><h2>${id ? t('editItem') : t('addItem').replace('+ ', '')}</h2><button type="button" class="x" data-close aria-label="${t('close')}">×</button></header>
+    <div class="two"><label class="f">${t('itemCode')}<input class="in" id="eCode" value="${esc(it.code)}" ${id ? 'readonly' : ''} placeholder="2.6"></label>
+    <label class="f">${t('itemGroup')}<select id="eGrp">${['1', '2', '3', '4'].map(g => `<option value="${g}" ${it.grp === g ? 'selected' : ''}>${esc(grpName(g))}</option>`).join('')}</select></label></div>
+    <label class="f" style="margin-top:10px">${t('itemName')}<input class="in" id="eName" value="${esc(it.name)}" maxlength="160"></label>
+    <div class="two" style="margin-top:10px"><label class="f">${t('itemKind')}<select id="eKind"><option value="hoadon" ${it.kind === 'hoadon' ? 'selected' : ''}>${t('kHd')}</option><option value="luong" ${it.kind === 'luong' ? 'selected' : ''}>${t('kLuong')}</option></select></label>
+    <label class="f">${t('unit')}<input class="in" id="eUnit" value="${esc(it.unit || '')}"></label>
+    <label class="f">${t('qty')}<input class="in" id="eQty" type="number" step="any" value="${it.qty || ''}"></label><label class="f">${t('price')}<input class="in" id="ePrice" type="number" step="any" value="${it.price || ''}"></label>
+    <label class="f">${t('days')}<input class="in" id="eDays" type="number" step="any" value="${it.days || ''}"></label><label class="f">${t('fixedAmt')}<input class="in" id="eAmt" type="number" step="any" value="${it.amount || ''}"></label></div>
+    <p class="hint" style="margin-top:8px">${t('amountAuto')} · <b id="eTot"></b></p><p class="err" id="eErr"></p>
+    <footer>${id ? `<button type="button" class="btn danger" id="eDel">${t('delItem')}</button>` : `<button type="button" class="btn ghost" data-close>${t('cancel')}</button>`}<button class="btn primary">${t('save')}</button></footer></form>`);
+  const $ = i => document.getElementById(i), val = () => ({ ...it, code: $('eCode').value.trim(), grp: $('eGrp').value, name: $('eName').value.trim(), kind: $('eKind').value, unit: $('eUnit').value.trim(), qty: +$('eQty').value || 0, price: +$('ePrice').value || 0, days: +$('eDays').value || 0, amount: +$('eAmt').value || 0 });
+  const tot = () => { $('eTot').textContent = fmtN(itemAmt(val())); }; ['eQty', 'ePrice', 'eDays', 'eAmt'].forEach(i => $(i).oninput = tot); tot();
+  $('fItem').onsubmit = async e => { e.preventDefault(); const v = val();
+    if (!/^[\w.\-]{1,10}$/.test(v.code) || (!id && S.doc.items.some(x => x.code === v.code))) { $('eErr').textContent = errTextKey('bad_code'); return; }
+    if (!v.name) { $('eName').focus(); return; }
+    try { const r = await dapi('docSaveItem', { item: v }), ni = normItem(r.item), i = S.doc.items.findIndex(x => x.id === ni.id); if (i >= 0) S.doc.items[i] = ni; else S.doc.items.push(ni); S.doc.items.sort(codeSort); S.doc.sel = ni.code; closeModal(); renderView(); toast(t('savedOk')); }
+    catch (x) { $('eErr').textContent = errText(x); } };
+  if ($('eDel')) $('eDel').onclick = async () => { if (!await ask(t('delItemQ'), `${it.code} · ${it.name}`, t('delItem'), true)) return openItemForm(id);
+    try { await dapi('docDeleteItem', { id }); S.doc.items = S.doc.items.filter(x => x.id !== id); S.doc.sel = ''; renderView(); } catch (x) { toast(errText(x)); } };
+}
+function openPersonForm(id) {
+  const it = S.doc.items.find(x => x.code === S.doc.sel);
+  const p = S.doc.people.find(x => x.id === id) || { month: S.month, code: it.code, name: '', idno: '', days: it.days || 26, rate: it.price || 0 };
+  openModal(`<form class="sheet sm" id="fPer" novalidate><header><h2>${id ? t('editPerson') : t('addPerson').replace('+ ', '')} · ${esc(p.code)}</h2><button type="button" class="x" data-close aria-label="${t('close')}">×</button></header>
+    <label class="f">${t('personName')}<input class="in" id="pName" value="${esc(p.name)}" maxlength="80"></label>
+    <label class="f" style="margin-top:10px">${t('idNo')}<input class="in" id="pId" value="${esc(p.idno || '')}" maxlength="30"></label>
+    <div class="two" style="margin-top:10px"><label class="f">${t('days')}<input class="in" id="pDays" type="number" step="any" value="${p.days}"></label><label class="f">${t('rate')}<input class="in" id="pRate" type="number" step="any" value="${p.rate}"></label></div>
+    <p class="err" id="pErr"></p>
+    <footer>${id ? `<button type="button" class="btn danger" id="pDel">${t('delPerson')}</button>` : `<button type="button" class="btn ghost" data-close>${t('cancel')}</button>`}<button class="btn primary">${t('save')}</button></footer></form>`);
+  const $ = i => document.getElementById(i);
+  setTimeout(() => $('pName').focus(), 50);
+  $('fPer').onsubmit = async e => { e.preventDefault(); const v = { ...p, name: $('pName').value.trim(), idno: $('pId').value.trim(), days: +$('pDays').value || 0, rate: +$('pRate').value || 0 };
+    if (!v.name) { $('pName').focus(); return; }
+    try { const r = await dapi('docSavePerson', { person: v }), np = normPerson(r.person), i = S.doc.people.findIndex(x => x.id === np.id); if (i >= 0) S.doc.people[i] = np; else S.doc.people.push(np); closeModal(); renderView(); toast(t('savedOk')); }
+    catch (x) { $('pErr').textContent = errText(x); } };
+  if ($('pDel')) $('pDel').onclick = async () => { if (!await ask(t('delPersonQ'), p.name, t('delPerson'), true)) return openPersonForm(id);
+    try { await dapi('docDeletePerson', { id }); S.doc.people = S.doc.people.filter(x => x.id !== id); renderView(); } catch (x) { toast(errText(x)); } };
+}
+async function viewFile(fid) {
+  openModal(`<div class="sheet"><header><h2>${t('view')}</h2><button type="button" class="x" data-close aria-label="${t('close')}">×</button></header><div class="fview">${t('loading')}</div></div>`);
+  try {
+    const r = await dapi('docGetFile', { file: fid }), f = r.file, box = modal.querySelector('.fview'); if (!box) return;
+    if (f.mime === 'application/pdf') { const b = await (await fetch(f.data)).blob(), u = URL.createObjectURL(b); box.innerHTML = `<iframe src="${u}" title="PDF"></iframe><a class="btn ghost" href="${u}" target="_blank" rel="noopener">${t('openPdf')}</a>`; }
+    else box.innerHTML = `<img src="${f.data}" alt="">`;
+  } catch (e) { const box = modal.querySelector('.fview'); if (box) box.textContent = errText(e); }
+}
+
+/* --- sự kiện tab chứng từ --- */
+document.addEventListener('click', async e => {
+  if (!S.user || S.view !== 'docs') return;
+  const g = s => e.target.closest(s);
+  let el;
+  if ((el = g('[data-dview]'))) { e.stopPropagation(); return viewFile(el.dataset.dview); }
+  if (g('#modal')) return;
+  if ((el = g('[data-dsel]'))) { S.doc.sel = el.dataset.dsel; document.querySelectorAll('.ditem').forEach(r => r.classList.toggle('sel', r === el)); document.getElementById('dDetail').innerHTML = docDetail(); if (innerWidth < 900) document.getElementById('dDetail').scrollIntoView({ behavior: 'smooth' }); return; }
+  if ((el = g('[data-snapinv]'))) return snapInvoice(el.dataset.snapinv);
+  if ((el = g('[data-snapset]'))) return openSetForm(el.dataset.snapset);
+  if ((el = g('[data-dset]'))) { const p = S.doc.people.find(x => x.id === el.dataset.dset); return openSetForm(p.code, p.id); }
+  if ((el = g('[data-ditem]'))) return canEditDocs() && openItemForm(el.dataset.ditem);
+  if ((el = g('[data-dperson]'))) return openPersonForm(el.dataset.dperson);
+  if ((el = g('[data-dinvdel]'))) { const x = S.doc.inv.find(y => y.id === el.dataset.dinvdel); if (!await ask(t('delInvQ'), `${x.inv_no} · ${x.seller} · ${fmtN(x.amount)}`, t('del'), true)) return;
+    try { await dapi('docDeleteInvoice', { id: x.id }); S.doc.inv = S.doc.inv.filter(y => y.id !== x.id); renderView(); } catch (y) { toast(errText(y)); } return; }
+  if (g('[data-dcreate]')) { try { await loadDocs(true); renderView(); } catch (y) { toast(errText(y)); } return; }
+  if (g('[data-dnote]')) { S.doc.note = ''; renderView(); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && S.view === 'docs' && e.target.matches && e.target.matches('[data-dsel]')) e.target.click(); });
+
+/* ====== PHÂN QUYỀN TAB / MỤC (admin cấp cho từng tài khoản) ====== */
+Object.assign(L.vi, { permsBtn: 'Quyền', permsTitle: 'Phân quyền · {n}', permsTabs: 'Được dùng các tab', permsDocs: 'Trong tab Chứng từ được xem các mục', permsAllItems: 'Tất cả mục', permsHint: 'Admin luôn có toàn quyền. Tab Cài đặt (đổi mật khẩu, đăng xuất) luôn có. Duyệt chi và Người dùng chỉ dành cho admin.', permsSaved: 'Đã lưu phân quyền', permsDefault: 'Theo vai trò', permsCustom: 'Tùy chỉnh', goTo: 'Đi tới' });
+Object.assign(L.en, { permsBtn: 'Access', permsTitle: 'Access · {n}', permsTabs: 'Allowed tabs', permsDocs: 'Visible items in Documents', permsAllItems: 'All items', permsHint: 'Admins always have full access. Settings (password, sign out) is always available. Approvals and Users are admin-only.', permsSaved: 'Access saved', permsDefault: 'By role', permsCustom: 'Custom', goTo: 'Go to' });
+Object.assign(L.ht, { permsBtn: 'Aksè', permsTitle: 'Aksè · {n}', permsTabs: 'Paj ki pèmèt', permsDocs: 'Atik li ka wè nan Dokiman', permsAllItems: 'Tout atik', permsHint: 'Admin toujou gen tout aksè. Paramèt (modpas, dekonekte) toujou la. Apwobasyon ak Itilizatè se pou admin sèlman.', permsSaved: 'Aksè anrejistre', permsDefault: 'Selon wòl', permsCustom: 'Pèsonalize', goTo: 'Ale nan' });
+const GRANTABLE = ['home', 'tx', 'report', 'docs'];
+const defaultTabs = role => role === 'admin' ? ['home', 'tx', 'report', 'approve', 'docs', 'users'] : role === 'ketoan' ? ['home', 'tx', 'report', 'docs'] : ['home', 'tx', 'report'];
+const parsePerms = p => { if (!p) return null; if (typeof p === 'object') return p; try { return JSON.parse(p); } catch (e) { return null; } };
+const tabsOf = u => { if (!u) return []; if (u.role === 'admin') return defaultTabs('admin').concat('settings'); const p = parsePerms(u.perms); return (p && Array.isArray(p.tabs) ? p.tabs.filter(x => GRANTABLE.includes(x)) : defaultTabs(u.role)).concat('settings'); };
+const canTab = k => tabsOf(S.user).includes(k);
+const docCodesOf = u => { if (!u || u.role === 'admin') return null; const p = parsePerms(u.perms); return p && Array.isArray(p.docs) && p.docs.length ? p.docs.map(String) : null; };
+const canEditDocs = () => isAdmin() || isAcc();
+function openPermsForm(un) {
+  const u = S.users.find(x => x.username === un), p = parsePerms(u.perms), tabs = tabsOf(u).filter(x => x !== 'settings'), codes = docCodesOf(u);
+  const allCodes = [...new Set([...(S.doc.items || []).map(x => x.code), ...DOC_ANNEX.map(x => x.code), ...(codes || [])])].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  const nameOf = c => ((S.doc.items || []).find(x => x.code === c) || DOC_ANNEX.find(x => x.code === c) || {}).name || '';
+  const lbl = { home: t('nav_home'), tx: t('nav_tx'), report: t('nav_report'), docs: t('nav_docs') };
+  openModal(`<form class="sheet" id="fPerm" novalidate><header><h2>${t('permsTitle', { n: esc(u.name) })}</h2><button type="button" class="x" data-close aria-label="${t('close')}">×</button></header>
+    <p class="hint">${roleName(u.role)} · ${p ? t('permsCustom') : t('permsDefault')}</p>
+    <div class="f" style="margin-top:12px">${t('permsTabs')}<div class="pchk">${GRANTABLE.map(k => `<label class="chk"><input type="checkbox" name="ptab" value="${k}" ${tabs.includes(k) ? 'checked' : ''}>${lbl[k]}</label>`).join('')}</div></div>
+    <div class="f" id="pDocsBox" style="margin-top:14px">${t('permsDocs')}<label class="chk"><input type="checkbox" id="pAll" ${codes ? '' : 'checked'}>${t('permsAllItems')}</label>
+      <div class="pchk codes" id="pCodes">${allCodes.map(c => `<label class="chk"><input type="checkbox" name="pcode" value="${esc(c)}" ${!codes || codes.includes(c) ? 'checked' : ''}><b>${esc(c)}</b>&nbsp;<span class="pcn">${esc(nameOf(c))}</span></label>`).join('')}</div></div>
+    <p class="hint" style="margin-top:12px">${t('permsHint')}</p><p class="err" id="pmErr"></p>
+    <footer><button type="button" class="btn ghost" data-close>${t('cancel')}</button><button class="btn primary">${t('save')}</button></footer></form>`);
+  const sync = () => { const on = modal.querySelector('input[value=docs]').checked, all = document.getElementById('pAll').checked;
+    document.getElementById('pDocsBox').style.opacity = on ? 1 : .45; document.getElementById('pCodes').hidden = all; };
+  modal.querySelector('input[value=docs]').onchange = sync; document.getElementById('pAll').onchange = sync; sync();
+  document.getElementById('fPerm').onsubmit = async e => {
+    e.preventDefault();
+    const perms = { tabs: [...modal.querySelectorAll('input[name=ptab]:checked')].map(x => x.value), docs: document.getElementById('pAll').checked ? [] : [...modal.querySelectorAll('input[name=pcode]:checked')].map(x => x.value) };
+    try { await api('setPerms', { username: un, perms }); u.perms = perms; closeModal(); renderView(); toast(t('permsSaved')); } catch (x) { document.getElementById('pmErr').textContent = errText(x); }
+  };
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-uperm]'); if (b && S.user && isAdmin() && !e.target.closest('#modal')) openPermsForm(b.dataset.uperm); });
+
 /* ====== ĐĂNG XUẤT + TỰ THOÁT SAU 2 PHÚT ====== */
 const IDLE_MS = 2 * 60 * 1000;
 function logout(msg) { store.set('ct_token', null); store.set('ct_last', null); S.token = S.user = null; S.tx = []; S.users = []; S.viewUser = 'all'; S.view = 'home'; if (!modal.hidden) closeModal(); tip.hidden = true; renderLogin('login', msg || ''); }
@@ -1237,7 +1693,7 @@ document.addEventListener('click', async e => {
   const el = e.target.closest('[data-nav],[data-add],[data-m],[data-today],[data-edit],[data-cat],[data-fixed],[data-day],[data-rpm],[data-rps],[data-calm]');
   if (!el || !S.user || el.closest('#modal')) return;
   if (el.dataset.nav) { S.view = el.dataset.nav; renderApp(); scrollTo(0, 0); }
-  else if (el.hasAttribute('data-add')) openTx();
+  else if (el.hasAttribute('data-add')) { if (canTab('tx') || canTab('home')) openTx(); }
   else if (el.dataset.m) { S.month = addMonth(S.month, +el.dataset.m); renderView(); }
   else if (el.hasAttribute('data-today')) { S.month = curMonth(); renderView(); }
   else if (el.dataset.edit) { const x = S.tx.find(y => y.id === el.dataset.edit); if (x) openTx(x); }

@@ -83,6 +83,10 @@ button{cursor:pointer}
 .role.ketoan{background:#e3ecff;color:#1d3f8a}
 @media (max-width:600px){.aprow{grid-template-columns:28px minmax(0,1fr)}.aprow .ra{grid-column:1/-1;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.apbtn{margin:0}}
 /* docs tab */
+.mchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 14px;margin-top:-4px}.mchips::-webkit-scrollbar{display:none}
+.mchips button{flex:none;height:38px;padding:0 14px;border-radius:10px;border:1px solid #ffffff38;background:none;color:#ffffffd0;font-weight:600;font-size:14px}
+.mchips button.on{background:var(--lime);color:#00463c;border-color:var(--lime)}
+.wm{color:#b07600;font-style:normal;font-weight:600;font-size:12px}.in.bad{border-color:#f2a600;box-shadow:0 0 0 2px #f2a60055}
 .figs.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 .snaps{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
 .snap{border:0;border-radius:16px;padding:18px;text-align:left;display:grid;gap:2px;min-height:76px}
@@ -1267,6 +1271,7 @@ function bindSettings() {
 
 /* ====== CHỨNG TỪ: HÓA ĐƠN + BỘ KÝ NHẬN LƯƠNG/CCCD (admin + kế toán) ====== */
 Object.assign(L.vi, {
+  wrongMonth: 'Hóa đơn ngày {d} không thuộc {m}. Kiểm tra lại ngày hoặc chọn đúng tháng. Bấm lưu lần nữa nếu vẫn muốn lưu vào {m}.', wrongMonthTag: '⚠ Khác tháng ({m})', wrongMonthCnt: '⚠ {n} hóa đơn khác tháng', monthsLbl: 'Chọn tháng',
   needServer: 'Máy chủ chưa có chức năng Chứng từ: hãy dán Code.gs v5 vào Apps Script, chạy setup (cho phép Drive) rồi Triển khai → Phiên bản mới.',
   nav_docs: 'Chứng từ', docsTitle: 'Kiểm soát chứng từ chi phí hằng tháng', docsLead: 'Mục lương cần đủ bộ giấy ký nhận tiền + CCCD từng người; mục chi phí cần đủ hóa đơn bằng số tiền của mục.',
   dTotal: 'Tổng tiền các mục', dCovered: 'Đã có chứng từ', dMissing: 'Còn thiếu chứng từ', dDone: 'Mục đã đủ',
@@ -1287,6 +1292,7 @@ Object.assign(L.vi, {
   fileBig: 'File quá lớn (tối đa 10 MB)', docsOnly: 'Chỉ admin và kế toán dùng được tab này', pdfFile: 'File PDF', openPdf: 'Mở PDF', selectItem: 'Bấm một mục bên trái để xem chi tiết', kLuongShort: 'Lương', kHdShort: 'HĐ'
 });
 Object.assign(L.en, {
+  wrongMonth: 'Invoice dated {d} is not in {m}. Check the date or pick the right month. Press save again to keep it in {m} anyway.', wrongMonthTag: '⚠ Other month ({m})', wrongMonthCnt: '⚠ {n} invoices from another month', monthsLbl: 'Pick month',
   needServer: 'The server does not have the Documents feature yet: paste Code.gs v5 into Apps Script, run setup (allow Drive), then Deploy → New version.',
   nav_docs: 'Documents', docsTitle: 'Monthly expense document control', docsLead: 'Wage items need a signed receipt + ID card for each person; expense items need invoices adding up to the item amount.',
   dTotal: 'Total of items', dCovered: 'Documented', dMissing: 'Missing documents', dDone: 'Items complete',
@@ -1307,6 +1313,7 @@ Object.assign(L.en, {
   fileBig: 'File too large (max 10 MB)', docsOnly: 'Only admins and accountants can use this tab', pdfFile: 'PDF file', openPdf: 'Open PDF', selectItem: 'Select an item on the left to see details', kLuongShort: 'Wage', kHdShort: 'Inv'
 });
 Object.assign(L.ht, {
+  wrongMonth: 'Fakti dat {d} pa nan {m}. Tcheke dat la oswa chwazi bon mwa a. Peze anrejistre ankò si ou vle kenbe l nan {m}.', wrongMonthTag: '⚠ Lòt mwa ({m})', wrongMonthCnt: '⚠ {n} fakti lòt mwa', monthsLbl: 'Chwazi mwa',
   needServer: 'Sèvè a poko gen fonksyon Dokiman: kole Code.gs v5 nan Apps Script, kouri setup (pèmèt Drive), epi Deploy → Nouvo vèsyon.',
   nav_docs: 'Dokiman', docsTitle: 'Kontwòl dokiman depans chak mwa', docsLead: 'Atik salè bezwen resi siyen + kat idantite chak moun; atik depans bezwen fakti ki rive nan montan atik la.',
   dTotal: 'Total atik yo', dCovered: 'Gen dokiman', dMissing: 'Dokiman ki manke', dDone: 'Atik konplè',
@@ -1438,15 +1445,17 @@ const BARC = { ok: 'var(--inc)', wa: '#f2a600', no: 'var(--exp)', na: 'var(--lin
 function vDocs() {
   if (!canDocs()) return `<section class="wrap"><div class="card" style="margin-top:20px">${empty(t('docsOnly'))}</div></section>`;
   const D = S.doc, items = D.items, st = items.map(itemState), need = st.filter(s => s.cls !== 'na');
+  const wm = D.inv.filter(x => x.inv_date && x.inv_date.slice(0, 7) !== S.month);
   const tot = st.reduce((a, s) => a + s.amt, 0), cov = st.reduce((a, s) => a + s.covered, 0), done = need.filter(s => s.ok).length;
   const head = `<section class="hero"><div class="wrap">
     <div class="ctx"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><div class="mpick"><button data-m="-1" aria-label="${t('prevMonth')}">‹</button><span>${monthLabel(S.month)}</span><button data-m="1" aria-label="${t('nextMonth')}">›</button></div>${S.month !== curMonth() ? `<button class="today" data-today>${t('thisMonth')}</button>` : ''}</div></div>
+    <div class="mchips" role="tablist" aria-label="${t('monthsLbl')}">${[-5, -4, -3, -2, -1, 0, 1].map(k => addMonth(curMonth(), k)).map(m => `<button role="tab" data-dmonth="${m}" class="${m === S.month ? 'on' : ''}" aria-selected="${m === S.month}">${L[LANG].mshort[+m.slice(5) - 1]} ${m.slice(0, 4)}</button>`).join('')}</div>
     <h1>${t('docsTitle')}</h1><p class="lead" style="margin:6px 0 18px">${t('docsLead')}</p>
     ${items.length ? `<div class="figs four">
       <div class="fig-i"><div class="lbl">${t('dTotal')}</div><div class="num">${fmt(tot)}</div></div>
       <div class="fig-i"><div class="lbl"><span class="dot inc"></span>${t('dCovered')}</div><div class="num">${fmt(cov)}</div></div>
       <div class="fig-i"><div class="lbl"><span class="dot exp"></span>${t('dMissing')}</div><div class="num" style="color:#ffb4a6">${fmt(tot - cov)}</div></div>
-      <div class="fig-i"><div class="lbl">${t('dDone')}</div><div class="num">${done} / ${need.length}</div></div></div>` : ''}
+      <div class="fig-i"><div class="lbl">${t('dDone')}</div><div class="num">${done} / ${need.length}</div>${wm.length ? `<div class="d" style="color:#ffd58a">${t('wrongMonthCnt', { n: wm.length })}</div>` : ''}</div></div>` : ''}
   </div></section>`;
   if (D.err) { const m = D.err; D.err = ''; return head + `<section class="wrap"><div class="card" style="margin-top:20px;padding:24px"><b class="no">${esc(m)}</b></div></section>`; }
   if (!items.length) return head + `<section class="wrap"><div class="card" style="margin-top:20px;text-align:center;padding:36px">${empty(t('noItems'))}
@@ -1456,7 +1465,7 @@ function vDocs() {
     const G = items.filter(x => x.grp === g), gs = G.reduce((a, x) => a + itemAmt(x), 0);
     return `<tr class="dgrp"><td colspan="5">${esc(grpName(g))}${gs ? ' · ' + fmtN(gs) : ''}</td></tr>` + G.map(it => { const s = itemState(it);
       return `<tr class="ditem${it.code === D.sel ? ' sel' : ''}" data-dsel="${esc(it.code)}" tabindex="0"><td><b>${esc(it.code)}</b> ${esc(docTr(it.name))}</td><td><span class="dk ${it.kind}">${it.kind === 'luong' ? t('kLuong') : t('kHd')}</span></td>
-        <td class="r">${itemAmt(it) ? fmtN(itemAmt(it)) : '—'}</td><td>${s.cls === 'na' ? '' : `<span class="pbar"><i style="width:${Math.round(s.frac * 100)}%;background:${BARC[s.cls]}"></i></span><span class="pt">${esc(s.prog)}</span>`}</td><td class="dst ${s.cls}">${esc(s.txt)}</td></tr>`; }).join('');
+        <td class="r">${itemAmt(it) ? fmtN(itemAmt(it)) : '—'}</td><td>${s.cls === 'na' ? '' : `<span class="pbar"><i style="width:${Math.round(s.frac * 100)}%;background:${BARC[s.cls]}"></i></span><span class="pt">${esc(s.prog)}</span>`}</td><td class="dst ${s.cls}">${esc(s.txt)}${D.inv.some(x => x.code === it.code && x.inv_date && x.inv_date.slice(0, 7) !== S.month) ? '<br><small class="wm">⚠</small>' : ''}</td></tr>`; }).join('');
   }).join('');
   return head + `<section class="wrap">
     ${D.note ? `<div class="card fixbn" style="margin-top:20px"><div>${esc(D.note)}</div><button class="btn" data-dnote>OK</button></div>` : ''}
@@ -1482,7 +1491,7 @@ function docDetail() {
   }
   const I = S.doc.inv.filter(x => x.code === it.code).sort((a, b) => a.inv_date.localeCompare(b.inv_date)), sm = I.reduce((a, x) => a + x.amount, 0);
   return top + `<div class="dsum"><div><span>${t('itemAmt')}</span><b>${amt ? fmtN(amt) : '—'}</b></div><div><span>${t('invTotal')}</span><b class="ok">${fmtN(sm)}</b></div><div><span>${t('missing')}</span><b class="${amt > sm ? 'no' : 'ok'}">${amt > sm ? fmtN(amt - sm) : '0'}</b></div></div>
-    <ul class="plist">${I.map(x => `<li><div class="pn"><b>${t('invNo')} ${esc(x.inv_no)}${x.seller ? ' · ' + esc(x.seller) : ''}</b><span>${esc(x.inv_date)} · ${esc(uname(x.by))}</span></div>
+    <ul class="plist">${I.map(x => `<li><div class="pn"><b>${t('invNo')} ${esc(x.inv_no)}${x.seller ? ' · ' + esc(x.seller) : ''}</b><span>${esc(x.inv_date)} · ${esc(uname(x.by))}${x.inv_date && x.inv_date.slice(0, 7) !== S.month ? ` <em class="wm">${t('wrongMonthTag', { m: esc(monthLabel(x.inv_date.slice(0, 7))) })}</em>` : ''}</span></div>
       <div class="pf"><b class="tnum">${fmtN(x.amount)}</b><button class="fc y" data-dview="${esc(x.file)}">📄 ${t('view')}</button><button class="ic" data-dinvdel="${esc(x.id)}" aria-label="${t('del')}">🗑</button></div></li>`).join('') || `<li class="empty">—</li>`}</ul>
     <div class="dact"><button class="btn primary sm" data-snapinv="${esc(it.code)}">📷 ${t('addInv')}</button></div>`;
 }
@@ -1510,13 +1519,13 @@ function openInvForm(file, code, keep) {
   const H = S.doc.items.filter(x => x.kind === 'hoadon'), st = Object.fromEntries(H.map(x => [x.code, itemState(x)]));
   const open = H.filter(x => !st[x.code].ok).sort((a, b) => (st[b.code].missing || 0) - (st[a.code].missing || 0)), done = H.filter(x => st[x.code].ok);
   const sellers = [...new Set(S.doc.inv.map(x => x.seller).filter(Boolean))];
-  const v = keep || { inv_no: '', inv_date: nowLocal().slice(0, 10), seller: '', amount: '', code: code || '' };
+  const v = keep || { inv_no: '', inv_date: S.month === curMonth() ? nowLocal().slice(0, 10) : S.month + '-01', seller: '', amount: '', code: code || '' };
   let sug = '';
   const opt = (x, hide) => `<label class="iopt${hide ? ' hid' : ''}"><input type="radio" name="icode" value="${esc(x.code)}" ${v.code === x.code ? 'checked' : ''}><span><b>${esc(x.code)}</b> ${esc(docTr(x.name))}<em class="sug" data-sug="${esc(x.code)}" hidden>${t('suggested')}</em></span><span class="dst ${st[x.code].cls}">${esc(st[x.code].txt)}</span></label>`;
   openModal(`<form class="sheet" id="fInv" novalidate><header><h2>${t('which')}</h2><button type="button" class="x" data-close aria-label="${t('close')}">×</button></header>
     <div class="ithumb">${thumb(file)}</div><p class="hint">${t('whichHint')}</p>
     <div class="iopts">${open.map(x => opt(x)).join('')}${done.length ? `<button type="button" class="link" id="iMore">${t('doneItems', { n: done.length })} ›</button>${done.map(x => opt(x, true)).join('')}` : ''}</div>
-    <div class="two" style="margin-top:12px"><label class="f">${t('invNo')}<input class="in" id="iNo" value="${esc(v.inv_no)}" autocomplete="off"></label><label class="f">${t('invDate')}<input class="in" id="iDate" type="date" value="${esc(v.inv_date)}"></label>
+    <div class="two" style="margin-top:12px"><label class="f">${t('invNo')}<input class="in" id="iNo" value="${esc(v.inv_no)}" autocomplete="off"></label><label class="f">${t('invDate')} · ${esc(monthLabel(S.month))}<input class="in" id="iDate" type="date" value="${esc(v.inv_date)}"><small class="wm" id="iMw" hidden>${t('wrongMonthTag', { m: '≠ ' + esc(monthLabel(S.month)) })}</small></label>
     <label class="f">${t('seller')}<input class="in" id="iSeller" list="iSellers" value="${esc(v.seller)}" autocomplete="off"><datalist id="iSellers">${sellers.map(x => `<option value="${esc(x)}">`).join('')}</datalist></label><label class="f">${t('amount')} (${esc(S.cur)})<input class="in" id="iAmt" type="number" inputmode="decimal" step="0.01" min="0" value="${esc(v.amount)}"></label></div>
     <p class="hint" id="iAfter" style="margin-top:10px"></p><p class="err" id="iErr"></p>
     <footer><button type="button" class="btn ghost" data-close>${t('cancel')}</button><button class="btn primary" id="iSave">${t('saveTx')}</button></footer></form>`);
@@ -1536,6 +1545,8 @@ function openInvForm(file, code, keep) {
   modal.querySelectorAll('input[name=icode]').forEach(r => r.onchange = () => { warned = ''; upd(); });
   if ($('iMore')) $('iMore').onclick = () => { modal.querySelectorAll('.iopt.hid').forEach(e => e.classList.remove('hid')); $('iMore').remove(); };
   if (v.code) { const r = modal.querySelector(`input[name=icode][value="${CSS.escape(v.code)}"]`); if (r) r.closest('.iopt').classList.remove('hid'); }
+  const mchk = () => { const bad = $('iDate').value && $('iDate').value.slice(0, 7) !== S.month; $('iDate').classList.toggle('bad', bad); $('iMw').hidden = !bad; };
+  $('iDate').oninput = mchk; $('iDate').onchange = mchk; mchk();
   $('iAmt').oninput = upd; $('iSeller').oninput = suggest; $('iNo').oninput = () => { warned = ''; };
   suggest();
   $('fInv').onsubmit = async e => {
@@ -1544,6 +1555,8 @@ function openInvForm(file, code, keep) {
     if (!inv.code) { err.textContent = t('pickItem'); return; }
     if (!inv.inv_no) { err.textContent = t('invNo'); $('iNo').focus(); return; }
     if (!(inv.amount > 0)) { err.textContent = errTextKey('bad_amount'); $('iAmt').focus(); return; }
+    const dk = 'm|' + inv.inv_date + '|' + inv.code;
+    if (inv.inv_date && inv.inv_date.slice(0, 7) !== S.month && warned !== dk) { warned = dk; err.textContent = t('wrongMonth', { d: inv.inv_date, m: monthLabel(S.month) }); $('iDate').focus(); return; }
     const dup = S.doc.inv.find(x => x.inv_no.toLowerCase() === inv.inv_no.toLowerCase() && x.seller.toLowerCase() === inv.seller.toLowerCase());
     const key = inv.inv_no + '|' + inv.seller;
     if (dup && warned !== key) { warned = key; err.textContent = t('dupInv', { n: inv.inv_no, s: inv.seller || '—', c: dup.code }); return; }
@@ -1650,6 +1663,7 @@ document.addEventListener('click', async e => {
   let el;
   if ((el = g('[data-dview]'))) { e.stopPropagation(); return viewFile(el.dataset.dview); }
   if (g('#modal')) return;
+  if ((el = g('[data-dmonth]'))) { S.month = el.dataset.dmonth; renderView(); return; }
   if ((el = g('[data-dsel]'))) { S.doc.sel = el.dataset.dsel; document.querySelectorAll('.ditem').forEach(r => r.classList.toggle('sel', r === el)); document.getElementById('dDetail').innerHTML = docDetail(); if (innerWidth < 900) document.getElementById('dDetail').scrollIntoView({ behavior: 'smooth' }); return; }
   if ((el = g('[data-snapinv]'))) return snapInvoice(el.dataset.snapinv);
   if ((el = g('[data-snapset]'))) return openSetForm(el.dataset.snapset);

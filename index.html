@@ -1343,6 +1343,26 @@ const DOC_ANNEX = [
   { code: '2.5', grp: '2', kind: 'hoadon', name: 'Chi phí hành chính; nước tưới vườn, hồ (PCCC)', unit: 'tháng', amount: 30000 },
   { code: '3.1', grp: '3', kind: 'hoadon', name: 'Dầu máy phát Dumez 47 kVA (theo dõi M&E)', unit: 'gal', amount: 0 }
 ];
+
+const DOC_TR = {
+  en: { 'Công nhân bốc xếp, sắp kệ, dọn kho (4 tổ, T2–T7)': 'Workers: loading/unloading, shelving, warehouse cleaning (4 teams, Mon–Sat)',
+    'Vệ sinh xưởng, garage, nhà công vụ; bảo vệ, kiểm tra giấy tờ ra vào kho': 'Cleaning workshop, garage, residence; security & document check at warehouse gate',
+    'Hỗ trợ vệ sinh, sửa chữa vật tư; tháo lắp thiết bị trước/sau sửa': 'Support cleaning & repair of material; disassemble/assemble equipment',
+    'Thuê làm thêm giờ (báo trước, lập bảng kê thực tế)': 'Overtime hire (report first, monthly actual statement)',
+    'Xăng xe nâng (2 xe)': 'Gasoline for forklifts (2 forklifts)', 'Xăng xe nhỏ chở hàng lẻ, kiểm tra kho hằng tháng': 'Small vehicle gasoline: retail goods transport, monthly warehouse inspection',
+    'Nước uống (5 bình/ngày × 150 HTG)': 'Drinking water (5 bottles/day × 150 HTG)', 'Mua dụng cụ: găng tay, giấy vệ sinh, bút, sơn…': 'Buy tools: gloves, toilet paper, markers, paint…',
+    'Chi phí hành chính; nước tưới vườn, hồ (PCCC)': 'Admin expenses; water for gardens and ponds (fire prevention)', 'Dầu máy phát Dumez 47 kVA (theo dõi M&E)': 'Fuel for Dumez generator 47 kVA (monitored by M&E)',
+    'người': 'people', 'bình': 'bottles', 'cái': 'pcs', 'tháng': 'month', 'xe': 'vehicle' },
+  ht: { 'Công nhân bốc xếp, sắp kệ, dọn kho (4 tổ, T2–T7)': 'Travayè: chaje/dechaje, ranje etajè, netwaye depo (4 ekip, Lendi–Samdi)',
+    'Vệ sinh xưởng, garage, nhà công vụ; bảo vệ, kiểm tra giấy tờ ra vào kho': 'Netwaye atelye, garaj, kay; sekirite ak kontwòl papye nan pòtay depo',
+    'Hỗ trợ vệ sinh, sửa chữa vật tư; tháo lắp thiết bị trước/sau sửa': 'Ede netwaye ak repare materyèl; demonte/remonte ekipman',
+    'Thuê làm thêm giờ (báo trước, lập bảng kê thực tế)': 'Lè siplemantè (avize anvan, deklarasyon chak mwa)',
+    'Xăng xe nâng (2 xe)': 'Gazolin pou fòklif (2 fòklif)', 'Xăng xe nhỏ chở hàng lẻ, kiểm tra kho hằng tháng': 'Gazolin ti machin: transpò ti machandiz, enspeksyon depo chak mwa',
+    'Nước uống (5 bình/ngày × 150 HTG)': 'Dlo pou bwè (5 galon/jou × 150 HTG)', 'Mua dụng cụ: găng tay, giấy vệ sinh, bút, sơn…': 'Achte zouti: gan, papye ijyenik, makè, penti…',
+    'Chi phí hành chính; nước tưới vườn, hồ (PCCC)': 'Depans administratif; dlo pou jaden ak basen (pwoteksyon kont dife)', 'Dầu máy phát Dumez 47 kVA (theo dõi M&E)': 'Gazòl jeneratè Dumez 47 kVA (swivi M&E)',
+    'người': 'moun', 'bình': 'galon', 'cái': 'pyès', 'tháng': 'mwa', 'xe': 'machin' }
+};
+const docTr = v => (DOC_TR[LANG] && DOC_TR[LANG][String(v || '').trim()]) || v;
 const itemAmt = it => { const q = +it.qty || 0, p = +it.price || 0, d = +it.days || 0; return q && p && d ? q * p * d : +it.amount || 0; };
 const codeSort = (a, b) => String(a.code).localeCompare(String(b.code), undefined, { numeric: true });
 S.doc = { month: '', items: [], people: [], inv: [], sel: '', note: '' };
@@ -1435,7 +1455,7 @@ function vDocs() {
   const rows = groups.map(g => {
     const G = items.filter(x => x.grp === g), gs = G.reduce((a, x) => a + itemAmt(x), 0);
     return `<tr class="dgrp"><td colspan="5">${esc(grpName(g))}${gs ? ' · ' + fmtN(gs) : ''}</td></tr>` + G.map(it => { const s = itemState(it);
-      return `<tr class="ditem${it.code === D.sel ? ' sel' : ''}" data-dsel="${esc(it.code)}" tabindex="0"><td><b>${esc(it.code)}</b> ${esc(it.name)}</td><td><span class="dk ${it.kind}">${it.kind === 'luong' ? t('kLuong') : t('kHd')}</span></td>
+      return `<tr class="ditem${it.code === D.sel ? ' sel' : ''}" data-dsel="${esc(it.code)}" tabindex="0"><td><b>${esc(it.code)}</b> ${esc(docTr(it.name))}</td><td><span class="dk ${it.kind}">${it.kind === 'luong' ? t('kLuong') : t('kHd')}</span></td>
         <td class="r">${itemAmt(it) ? fmtN(itemAmt(it)) : '—'}</td><td>${s.cls === 'na' ? '' : `<span class="pbar"><i style="width:${Math.round(s.frac * 100)}%;background:${BARC[s.cls]}"></i></span><span class="pt">${esc(s.prog)}</span>`}</td><td class="dst ${s.cls}">${esc(s.txt)}</td></tr>`; }).join('');
   }).join('');
   return head + `<section class="wrap">
@@ -1450,8 +1470,8 @@ function vDocs() {
 function docDetail() {
   const it = S.doc.items.find(x => x.code === S.doc.sel); if (!it) return empty(t('selectItem'));
   const s = itemState(it), amt = itemAmt(it);
-  const top = `<header class="ch"><h2>${esc(it.code)} · ${esc(it.name)}</h2>${canEditDocs() ? `<button class="btn sm ghost" data-ditem="${esc(it.id)}">${t('editItem')}</button>` : ''}</header>
-    <p class="hint" style="margin:-4px 0 12px">${it.qty && it.price && it.days ? `${fmtN(it.qty)} ${esc(it.unit || '')} × ${fmtN(it.price)} × ${fmtN(it.days)} = ` : ''}<b>${amt ? fmtN(amt) : t('stWhenNeed')}</b> · <span class="dst ${s.cls}">${esc(s.txt)}</span></p>`;
+  const top = `<header class="ch"><h2>${esc(it.code)} · ${esc(docTr(it.name))}</h2>${canEditDocs() ? `<button class="btn sm ghost" data-ditem="${esc(it.id)}">${t('editItem')}</button>` : ''}</header>
+    <p class="hint" style="margin:-4px 0 12px">${it.qty && it.price && it.days ? `${fmtN(it.qty)} ${esc(docTr(it.unit || ''))} × ${fmtN(it.price)} × ${fmtN(it.days)} = ` : ''}<b>${amt ? fmtN(amt) : t('stWhenNeed')}</b> · <span class="dst ${s.cls}">${esc(s.txt)}</span></p>`;
   if (it.kind === 'luong') {
     const P = S.doc.people.filter(p => p.code === it.code), tot = P.reduce((a, p) => a + p.days * p.rate, 0);
     const chip = (p, k) => p[k] ? `<button class="fc y" data-dview="${esc(p[k])}">✓ ${k === 'receipt' ? t('receipt') : t('cccd')}</button>` : `<button class="fc n" data-dset="${esc(p.id)}">+ ${k === 'receipt' ? t('receipt') : t('cccd')}</button>`;
@@ -1492,7 +1512,7 @@ function openInvForm(file, code, keep) {
   const sellers = [...new Set(S.doc.inv.map(x => x.seller).filter(Boolean))];
   const v = keep || { inv_no: '', inv_date: nowLocal().slice(0, 10), seller: '', amount: '', code: code || '' };
   let sug = '';
-  const opt = (x, hide) => `<label class="iopt${hide ? ' hid' : ''}"><input type="radio" name="icode" value="${esc(x.code)}" ${v.code === x.code ? 'checked' : ''}><span><b>${esc(x.code)}</b> ${esc(x.name)}<em class="sug" data-sug="${esc(x.code)}" hidden>${t('suggested')}</em></span><span class="dst ${st[x.code].cls}">${esc(st[x.code].txt)}</span></label>`;
+  const opt = (x, hide) => `<label class="iopt${hide ? ' hid' : ''}"><input type="radio" name="icode" value="${esc(x.code)}" ${v.code === x.code ? 'checked' : ''}><span><b>${esc(x.code)}</b> ${esc(docTr(x.name))}<em class="sug" data-sug="${esc(x.code)}" hidden>${t('suggested')}</em></span><span class="dst ${st[x.code].cls}">${esc(st[x.code].txt)}</span></label>`;
   openModal(`<form class="sheet" id="fInv" novalidate><header><h2>${t('which')}</h2><button type="button" class="x" data-close aria-label="${t('close')}">×</button></header>
     <div class="ithumb">${thumb(file)}</div><p class="hint">${t('whichHint')}</p>
     <div class="iopts">${open.map(x => opt(x)).join('')}${done.length ? `<button type="button" class="link" id="iMore">${t('doneItems', { n: done.length })} ›</button>${done.map(x => opt(x, true)).join('')}` : ''}</div>
@@ -1532,7 +1552,7 @@ function openInvForm(file, code, keep) {
       const r = await dapi('docAddInvoice', { inv, file: file });
       S.doc.inv.push(normInv(r.invoice)); S.doc.sel = inv.code; closeModal(); renderView();
       const it = S.doc.items.find(x => x.code === inv.code), s = itemState(it);
-      openModal(`<div class="sheet sm done"><div class="ck">✓</div><h2>${t('savedInv', { n: esc(inv.inv_no) })}</h2><p class="hint">${t('savedInvTo', { c: esc(it.code), name: esc(it.name) })}</p>
+      openModal(`<div class="sheet sm done"><div class="ck">✓</div><h2>${t('savedInv', { n: esc(inv.inv_no) })}</h2><p class="hint">${t('savedInvTo', { c: esc(it.code), name: esc(docTr(it.name)) })}</p>
         ${s.amt ? `<div class="pbar big"><i style="width:${Math.round(s.frac * 100)}%;background:${BARC[s.cls]}"></i></div><div class="donel"><span>${fmtN(S.doc.inv.filter(x => x.code === it.code).reduce((a, x) => a + x.amount, 0))} / ${fmtN(s.amt)}</span><b class="${s.cls}">${esc(s.txt)}</b></div>` : ''}
         <footer><button class="btn ghost" data-close>${t('backList')}</button><button class="btn primary" id="iNext">📷 ${t('snapNext')}</button></footer></div>`);
       document.getElementById('iNext').onclick = () => { closeModal(); snapInvoice(); };
@@ -1552,8 +1572,8 @@ function openSetForm(code, pid) {
     const p = P.find(x => x.id === pid);
     const slot = k => `<div class="slot"><span>${k === 'receipt' ? t('receipt') : t('cccd')}</span>${files[k] ? thumb(files[k]) : p[k] ? `<button type="button" class="fc y" data-dview="${esc(p[k])}">✓ ${t('view')}</button>` : '<i class="miss">—</i>'}<button type="button" class="btn sm ${files[k] || p[k] ? 'ghost' : 'primary'}" data-slot="${k}">${files[k] || p[k] ? t('replace') : t('chooseFile')}</button></div>`;
     openModal(`<form class="sheet" id="fSet" novalidate><header><h2>${t('setTitle')}</h2><button type="button" class="x" data-close aria-label="${t('close')}">×</button></header>
-      <div class="two"><label class="f">${t('pickItem')}<select id="sItem">${LI.map(x => `<option value="${esc(x.code)}" ${x.code === c ? 'selected' : ''}>${esc(x.code)} · ${esc(x.name)}</option>`).join('')}</select></label>
-      <label class="f">${t('pickPerson')}<select id="sPerson">${P.map(x => `<option value="${esc(x.id)}" ${x.id === pid ? 'selected' : ''}>${x.receipt && x.cccd ? '✓ ' : '• '}${esc(x.name)}</option>`).join('')}</select></label></div>
+      <div class="two"><label class="f">${t('pickItem')}<select id="sItem">${LI.map(x => `<option value="${esc(x.code)}" ${x.code === c ? 'selected' : ''}>${esc(x.code)} · ${esc(docTr(x.name))}</option>`).join('')}</select></label>
+      <label class="f">${t('pickPerson')}<select id="sPerson">${P.map(x => `<option value="${esc(x.id)}" ${x.id === pid ? 'selected' : ''}>${x.receipt && x.cccd ? '✓ ' : '• '}${esc(docTr(x.name))}</option>`).join('')}</select></label></div>
       <p class="hint" style="margin:8px 0">${fmtN(p.days)} × ${fmtN(p.rate)} = <b>${fmtN(p.days * p.rate)}</b></p>
       <div class="slots">${slot('receipt')}${slot('cccd')}</div><p class="err" id="sErr"></p>
       <footer><button type="button" class="btn ghost" data-close>${t('cancel')}</button><button class="btn primary" id="sSave">${t('save')}</button></footer></form>`);
@@ -1581,7 +1601,7 @@ function openItemForm(id) {
     <label class="f">${t('itemGroup')}<select id="eGrp">${['1', '2', '3', '4'].map(g => `<option value="${g}" ${it.grp === g ? 'selected' : ''}>${esc(grpName(g))}</option>`).join('')}</select></label></div>
     <label class="f" style="margin-top:10px">${t('itemName')}<input class="in" id="eName" value="${esc(it.name)}" maxlength="160"></label>
     <div class="two" style="margin-top:10px"><label class="f">${t('itemKind')}<select id="eKind"><option value="hoadon" ${it.kind === 'hoadon' ? 'selected' : ''}>${t('kHd')}</option><option value="luong" ${it.kind === 'luong' ? 'selected' : ''}>${t('kLuong')}</option></select></label>
-    <label class="f">${t('unit')}<input class="in" id="eUnit" value="${esc(it.unit || '')}"></label>
+    <label class="f">${t('unit')}<input class="in" id="eUnit" value="${esc(docTr(it.unit || ''))}"></label>
     <label class="f">${t('qty')}<input class="in" id="eQty" type="number" step="any" value="${it.qty || ''}"></label><label class="f">${t('price')}<input class="in" id="ePrice" type="number" step="any" value="${it.price || ''}"></label>
     <label class="f">${t('days')}<input class="in" id="eDays" type="number" step="any" value="${it.days || ''}"></label><label class="f">${t('fixedAmt')}<input class="in" id="eAmt" type="number" step="any" value="${it.amount || ''}"></label></div>
     <p class="hint" style="margin-top:8px">${t('amountAuto')} · <b id="eTot"></b></p><p class="err" id="eErr"></p>
@@ -1593,7 +1613,7 @@ function openItemForm(id) {
     if (!v.name) { $('eName').focus(); return; }
     try { const r = await dapi('docSaveItem', { item: v }), ni = normItem(r.item), i = S.doc.items.findIndex(x => x.id === ni.id); if (i >= 0) S.doc.items[i] = ni; else S.doc.items.push(ni); S.doc.items.sort(codeSort); S.doc.sel = ni.code; closeModal(); renderView(); toast(t('savedOk')); }
     catch (x) { $('eErr').textContent = errText(x); } };
-  if ($('eDel')) $('eDel').onclick = async () => { if (!await ask(t('delItemQ'), `${it.code} · ${it.name}`, t('delItem'), true)) return openItemForm(id);
+  if ($('eDel')) $('eDel').onclick = async () => { if (!await ask(t('delItemQ'), `${it.code} · ${docTr(it.name)}`, t('delItem'), true)) return openItemForm(id);
     try { await dapi('docDeleteItem', { id }); S.doc.items = S.doc.items.filter(x => x.id !== id); S.doc.sel = ''; renderView(); } catch (x) { toast(errText(x)); } };
 }
 function openPersonForm(id) {
@@ -1657,7 +1677,7 @@ const canEditDocs = () => isAdmin() || isAcc();
 function openPermsForm(un) {
   const u = S.users.find(x => x.username === un), p = parsePerms(u.perms), tabs = tabsOf(u).filter(x => x !== 'settings'), codes = docCodesOf(u);
   const allCodes = [...new Set([...(S.doc.items || []).map(x => x.code), ...DOC_ANNEX.map(x => x.code), ...(codes || [])])].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-  const nameOf = c => ((S.doc.items || []).find(x => x.code === c) || DOC_ANNEX.find(x => x.code === c) || {}).name || '';
+  const nameOf = c => docTr(((S.doc.items || []).find(x => x.code === c) || DOC_ANNEX.find(x => x.code === c) || {}).name || '');
   const lbl = { home: t('nav_home'), tx: t('nav_tx'), report: t('nav_report'), docs: t('nav_docs') };
   openModal(`<form class="sheet" id="fPerm" novalidate><header><h2>${t('permsTitle', { n: esc(u.name) })}</h2><button type="button" class="x" data-close aria-label="${t('close')}">×</button></header>
     <p class="hint">${roleName(u.role)} · ${p ? t('permsCustom') : t('permsDefault')}</p>

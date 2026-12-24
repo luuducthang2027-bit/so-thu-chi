@@ -306,6 +306,18 @@ main{padding-bottom:24px}
  .filters select{flex:1 1 140px}
  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--muted);font-size:12px}.stack td:empty{display:none}.stack .acts{justify-content:flex-start;flex-wrap:wrap}
 }
+/* header: không cho co chữ chồng nhau */
+.top>.wrap{max-width:1600px}
+@media (max-width:1300px){.top>.wrap{padding:0 16px}.logo span{font-size:16px}}
+.top-in>.logo,.top-in>.add-d,.top-in>.lang,.top-in>.out{flex:none}
+.tabs{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;margin-left:8px}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none}
+.top-in>.add-d{margin-left:auto}
+.top .out span{display:none}.top .out{width:44px;padding:0;justify-content:center}
+.tabs svg{display:none}.tabs button{padding:0 12px}@media (max-width:1560px){.tabs button{padding:0 10px}.logo .pill{display:none}}
+@media (max-width:1280px){.tabs button{padding:0 8px;font-size:14px}.top-in{gap:10px}.add-d{padding:0 12px;font-size:14px}}
+@media (max-width:1240px){.add-d .t{display:none}.add-d{width:44px;padding:0}}
+@media (max-width:1040px){.tabs button{padding:0 6px;font-size:13px}.lang button{min-width:34px}}
 </style>
 </head>
 <body>
@@ -758,7 +770,7 @@ function renderApp() {
   app.innerHTML = `<header class="top"><div class="wrap top-in">
     <div class="logo">${LOGO}<span>${t('appName')}</span>${DEMO ? '<em class="pill">Demo</em>' : ''}</div>
     <nav class="tabs">${navBtns}</nav>
-    ${canAdd ? `<button class="btn lime add-d" data-add>+ ${t('addTx')}</button>` : '<span class="add-d" style="margin-left:auto"></span>'}
+    ${canAdd ? `<button class="btn lime add-d" data-add title="${t('addTx')}">+<span class="t">&nbsp;${t('addTx')}</span></button>` : '<span class="add-d" style="margin-left:auto"></span>'}
     ${langSwitch()}
     <button class="out" data-logout title="${t('logout')}" aria-label="${t('logout')}">${I.logout}<span>${t('logout')}</span></button>
   </div></header>

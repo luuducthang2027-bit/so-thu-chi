@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-q="thuchi">
+<html lang="en" data-q="thuchi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
@@ -520,7 +520,7 @@ const store = {
   get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
   set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
-let LANG = L[store.get('ct_lang')] ? store.get('ct_lang') : 'vi';
+let LANG = L[store.get('ct_lang')] ? store.get('ct_lang') : 'en';
 const t = (k, v) => { let s = L[LANG][k] ?? L.vi[k] ?? k; if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]); return s; };
 const errTextKey = k => L[LANG].err[k] || L.vi.err[k] || k;
 const errText = e => { const m = String(e && e.message || e); return L[LANG].err[m] || L.vi.err[m] || m; };
@@ -1077,9 +1077,11 @@ function bindTx() {
   document.getElementById('fcat').onchange = e => { S.f.cat = e.target.value; renderTxList(); };
   document.querySelectorAll('[data-ft]').forEach(b => b.onclick = () => { S.f.type = b.dataset.ft; document.querySelectorAll('[data-ft]').forEach(x => x.classList.toggle('on', x === b)); renderTxList(); });
   document.getElementById('csv').onclick = () => {
+    const L0 = LANG; if (LANG === 'vi') LANG = 'en';   // file tải về luôn không dùng tiếng Việt
     const rows = filteredTx().map(x => [x.datetime.replace('T', ' '), x.username, uname(x.username), x.type === 'thu' ? t('inc') : t('exp'), catName(x.category), x.amount, x.note, x.fixed ? t('yes') : '']);
     const csv = '﻿' + [[t('hdrDate'), t('account'), t('fullName'), t('hdrType'), t('category'), t('amount'), t('note'), t('fixed')], ...rows].map(r => r.map(v => `"${String(typeof v === 'string' && /^[=+\-@\t\r]/.test(v) ? "'" + v : v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
-    try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = `thu-chi-${S.month}.csv`; document.body.appendChild(a); a.click(); a.remove(); toast(DEMO ? t('csvDemo') : t('csvDone')); } catch (e) { toast(t('csvBlocked')); }
+    LANG = L0;
+    try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = `income-expense-${S.month}.csv`; document.body.appendChild(a); a.click(); a.remove(); toast(DEMO ? t('csvDemo') : t('csvDone')); } catch (e) { toast(t('csvBlocked')); }
   };
 }
 

@@ -83,6 +83,7 @@ button{cursor:pointer}
 .role.ketoan{background:#e3ecff;color:#1d3f8a}
 @media (max-width:600px){.aprow{grid-template-columns:28px minmax(0,1fr)}.aprow .ra{grid-column:1/-1;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.apbtn{margin:0}}
 /* docs tab */
+.lbad td{color:var(--exp)}
 .mchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 14px;margin-top:-4px}.mchips::-webkit-scrollbar{display:none}
 .mchips button{flex:none;height:38px;padding:0 14px;border-radius:10px;border:1px solid #ffffff38;background:none;color:#ffffffd0;font-weight:600;font-size:14px}
 .mchips button.on{background:var(--lime);color:#00463c;border-color:var(--lime)}
@@ -350,7 +351,7 @@ vi: {
   pwMismatch: 'Hai mật khẩu không khớp', needUserPass: 'Nhập tên đăng nhập và mật khẩu', btnRegister: 'Tạo tài khoản và vào app',
   authTitle: 'Ghi thu chi mỗi ngày, nhìn rõ tiền đi đâu mỗi tháng.', authSub: 'Mỗi người một tài khoản riêng. Dữ liệu lưu trên Google Sheet, dùng được trên điện thoại và máy tính.',
   demoNote: 'Đây là bản mẫu, dữ liệu demo lưu trong trình duyệt. Thử admin: {a} — hoặc tài khoản thường: {u}',
-  regHint: 'Tên đăng nhập 3–30 ký tự: chữ thường không dấu, số, dấu chấm hoặc gạch dưới. Mật khẩu từ 6 ký tự.',
+  regHint: 'Tên đăng nhập 3–30 ký tự: chữ thường không dấu, số, dấu chấm hoặc gạch dưới. Mật khẩu ít nhất 8 ký tự, có cả chữ và số.',
   nav_home: 'Tổng quan', nav_tx: 'Giao dịch', nav_users: 'Người dùng', nav_settings: 'Cài đặt', addTx: 'Thêm giao dịch',
   prevMonth: 'Tháng trước', nextMonth: 'Tháng sau', thisMonth: 'Tháng này', view: 'Xem', allUsers: 'Tất cả người dùng',
   leftIn: 'Còn lại · {m}', saved: 'Đã để dành {p}% thu nhập tháng', overspent: 'Chi vượt thu {x}', noIncome: 'Chưa có khoản thu trong tháng',
@@ -390,7 +391,7 @@ vi: {
   purgePeriod: 'Thời gian', purgeAll: 'Toàn bộ thời gian', adminPw: 'Mật khẩu admin để xác nhận', purgeBtn: 'Xóa dữ liệu', purgeQ: 'Xóa {n} giao dịch?', purgeDone: 'Đã xóa {n} giao dịch', purgeNone: 'Không có giao dịch nào để xóa',
   incCount: '{n} khoản thu', biggest: 'Lớn nhất: {x}', manageUsersHint: 'Tạo, xóa tài khoản và xem dữ liệu từng người', open: 'Mở', showing: 'Hiện {a}/{b} giao dịch mới nhất',
   err: { bad_login: 'Sai tên đăng nhập hoặc mật khẩu', locked: 'Sai mật khẩu quá nhiều lần. Thử lại sau 10 phút.', reg_off: 'Chức năng tự đăng ký đang tắt. Liên hệ admin để được cấp tài khoản.',
-    bad_username: 'Tên đăng nhập 3–30 ký tự: chữ thường không dấu, số, dấu chấm hoặc gạch dưới', user_exists: 'Tên đăng nhập đã tồn tại', short_pw: 'Mật khẩu cần ít nhất 6 ký tự',
+    bad_username: 'Tên đăng nhập 3–30 ký tự: chữ thường không dấu, số, dấu chấm hoặc gạch dưới', user_exists: 'Tên đăng nhập đã tồn tại', short_pw: 'Mật khẩu cần ít nhất 8 ký tự, có cả chữ và số',
     login_required: 'Vui lòng đăng nhập', bad_session: 'Phiên đăng nhập không hợp lệ hoặc đã hết hạn, vui lòng đăng nhập lại', user_gone: 'Tài khoản không còn tồn tại',
     pw_changed: 'Mật khẩu đã thay đổi, vui lòng đăng nhập lại', admin_only: 'Chỉ admin được làm việc này', wrong_pw: 'Mật khẩu hiện tại không đúng', tx_not_found: 'Không tìm thấy giao dịch',
     locked_tx: 'Khoản này đã được xác nhận xuất tiền, chỉ admin được sửa hoặc xóa', no_perm: 'Bạn không có quyền làm việc này', user_not_found: 'Không tìm thấy tài khoản', self_delete: 'Không thể xóa tài khoản đang đăng nhập', bad_amount: 'Số tiền phải lớn hơn 0',
@@ -407,7 +408,7 @@ en: {
   pwMismatch: 'Passwords do not match', needUserPass: 'Enter a username and password', btnRegister: 'Create account and start',
   authTitle: 'Log income and spending every day, see where your money goes each month.', authSub: 'Everyone gets their own account. Data is stored in Google Sheets and works on phones and computers.',
   demoNote: 'This is a demo; sample data is kept in your browser. Try admin: {a} — or a regular account: {u}',
-  regHint: 'Username: 3–30 characters — lowercase letters, numbers, dot or underscore. Password: at least 6 characters.',
+  regHint: 'Username: 3–30 characters — lowercase letters, numbers, dot or underscore. Password: at least 8 characters with letters and numbers.',
   nav_home: 'Overview', nav_tx: 'Transactions', nav_users: 'Users', nav_settings: 'Settings', addTx: 'Add transaction',
   prevMonth: 'Previous month', nextMonth: 'Next month', thisMonth: 'This month', view: 'View', allUsers: 'All users',
   leftIn: 'Left · {m}', saved: 'Saved {p}% of this month’s income', overspent: 'Spending exceeds income by {x}', noIncome: 'No income recorded this month',
@@ -449,7 +450,7 @@ en: {
     'Nhà ở': 'Housing', 'Điện nước & Internet': 'Utilities & Internet', 'Sức khỏe': 'Health', 'Học tập': 'Education', 'Giải trí': 'Entertainment', 'Gửi về gia đình': 'Sent to family', 'Khác': 'Other',
     'Lương': 'Salary', 'Thưởng': 'Bonus', 'Phụ cấp': 'Allowance', 'Thu khác': 'Other income' },
   err: { bad_login: 'Wrong username or password', locked: 'Too many failed attempts. Try again in 10 minutes.', reg_off: 'Self sign-up is turned off. Ask the admin for an account.',
-    bad_username: 'Username must be 3–30 characters: lowercase letters, numbers, dot or underscore', user_exists: 'That username is already taken', short_pw: 'Password needs at least 6 characters',
+    bad_username: 'Username must be 3–30 characters: lowercase letters, numbers, dot or underscore', user_exists: 'That username is already taken', short_pw: 'Password needs at least 8 characters with letters and numbers',
     login_required: 'Please sign in', bad_session: 'Your session is invalid or has expired, please sign in again', user_gone: 'This account no longer exists',
     pw_changed: 'Password was changed, please sign in again', admin_only: 'Only admins can do this', wrong_pw: 'Current password is incorrect', tx_not_found: 'Transaction not found',
     locked_tx: 'This payment is already confirmed; only an admin can change or delete it', no_perm: 'You don’t have permission to do this', user_not_found: 'Account not found', self_delete: 'You can’t delete the account you are signed in with', bad_amount: 'Amount must be greater than 0',
@@ -466,7 +467,7 @@ ht: {
   pwMismatch: 'De modpas yo pa menm', needUserPass: 'Antre non itilizatè ak modpas', btnRegister: 'Kreye kont epi kòmanse',
   authTitle: 'Note lajan k ap antre ak lajan k ap soti chak jou, wè kote lajan ou ale chak mwa.', authSub: 'Chak moun gen pwòp kont yo. Done yo anrejistre nan Google Sheets, li mache sou telefòn ak òdinatè.',
   demoNote: 'Sa a se yon demo, done egzanp yo rete nan navigatè a. Eseye admin: {a} — oswa yon kont nòmal: {u}',
-  regHint: 'Non itilizatè: 3–30 karaktè — lèt miniskil, chif, pwen oswa tirè anba. Modpas: omwen 6 karaktè.',
+  regHint: 'Non itilizatè: 3–30 karaktè — lèt miniskil, chif, pwen oswa tirè anba. Modpas: omwen 8 karaktè, ak lèt epi chif.',
   nav_home: 'Apèsi', nav_tx: 'Tranzaksyon', nav_users: 'Itilizatè', nav_settings: 'Paramèt', addTx: 'Ajoute tranzaksyon',
   prevMonth: 'Mwa pase', nextMonth: 'Mwa pwochen', thisMonth: 'Mwa sa a', view: 'Gade', allUsers: 'Tout itilizatè',
   leftIn: 'Rès · {m}', saved: 'Ou sere {p}% nan revni mwa a', overspent: 'Depans depase revni ak {x}', noIncome: 'Pa gen revni pou mwa sa a',
@@ -508,7 +509,7 @@ ht: {
     'Nhà ở': 'Lojman', 'Điện nước & Internet': 'Kouran, dlo & Entènèt', 'Sức khỏe': 'Sante', 'Học tập': 'Edikasyon', 'Giải trí': 'Lwazi', 'Gửi về gia đình': 'Voye bay fanmi', 'Khác': 'Lòt',
     'Lương': 'Salè', 'Thưởng': 'Bonis', 'Phụ cấp': 'Alokasyon', 'Thu khác': 'Lòt revni' },
   err: { bad_login: 'Non itilizatè oswa modpas pa bon', locked: 'Twòp eseye ki pa bon. Eseye ankò nan 10 minit.', reg_off: 'Enskripsyon an fèmen. Mande admin nan yon kont.',
-    bad_username: 'Non itilizatè dwe gen 3–30 karaktè: lèt miniskil, chif, pwen oswa tirè anba', user_exists: 'Non itilizatè sa a deja pran', short_pw: 'Modpas la bezwen omwen 6 karaktè',
+    bad_username: 'Non itilizatè dwe gen 3–30 karaktè: lèt miniskil, chif, pwen oswa tirè anba', user_exists: 'Non itilizatè sa a deja pran', short_pw: 'Modpas la bezwen omwen 8 karaktè, ak lèt epi chif',
     login_required: 'Tanpri konekte', bad_session: 'Sesyon ou pa valab oswa li ekspire, tanpri konekte ankò', user_gone: 'Kont sa a pa egziste ankò',
     pw_changed: 'Modpas la chanje, tanpri konekte ankò', admin_only: 'Se sèlman admin ki ka fè sa', wrong_pw: 'Modpas aktyèl la pa bon', tx_not_found: 'Nou pa jwenn tranzaksyon an',
     locked_tx: 'Peman sa a deja konfime; se sèlman admin ki ka chanje oswa efase l', no_perm: 'Ou pa gen pèmisyon pou fè sa', user_not_found: 'Nou pa jwenn kont lan', self_delete: 'Ou pa ka efase kont ou konekte avè l la', bad_amount: 'Montan an dwe plis pase 0',
@@ -645,6 +646,8 @@ const Local = (() => {
     changePassword(p) { const u = auth(p.token); if (u.hash !== hashL(u.username + p.oldPassword)) throw Error('wrong_pw'); checkPw(p.newPassword); u.hash = hashL(u.username + p.newPassword); save(); return {}; },
     purgeTx(p) { const me = admin(p); if (me.hash !== hashL(me.username + p.password)) throw Error('wrong_pw'); const un = p.username && p.username !== 'all' ? norm(p.username) : '', mo = p.month || '';
       const before = db.tx.length; db.tx = db.tx.filter(x => !((!un || x.username === un) && (!mo || x.datetime.startsWith(mo)))); save(); return { deleted: before - db.tx.length }; },
+    ping(p) { auth(p.token); return {}; }, logout() { return {}; }, ssoLogin() { throw Error('sso_fail'); },
+    listAuthLog(p) { admin(p); return { log: [{ time: nowLocal(), username: 'admin', result: 'ok', note: '' }, { time: nowLocal(), username: 'admin', result: 'fail', note: 'lần 1' }] }; },
     updateProfile(p) { const u = auth(p.token); u.name = String(p.name || '').trim().slice(0, 60) || u.name; save(); return { user: pub(u) }; }
   };
   return (action, p) => new Promise((res, rej) => setTimeout(() => { try { if (!A[action]) throw Error('bad_action'); res(JSON.parse(JSON.stringify(A[action](p)))); } catch (e) { rej(e); } }, 150));
@@ -657,7 +660,14 @@ async function remote(action, p) {
   if (!j.ok) throw Error(j.error || 'server');
   return j;
 }
-const api = (a, p = {}) => (DEMO ? Local : remote)(a, { token: S.token, ...p });
+const api = async (a, p = {}) => {
+  try { return await (DEMO ? Local : remote)(a, { token: S.token, ...p }); }
+  catch (e) {
+    const m = String(e && e.message);
+    if (S.user && a !== 'logout' && ['session_idle', 'bad_session', 'pw_changed', 'user_gone'].includes(m)) setTimeout(() => logout(m === 'session_idle' ? t('autoOut') : errText(e)), 0);
+    throw e;
+  }
+};
 /* Google Sheet có thể tự đổi chuỗi ngày giờ thành kiểu Date → chuẩn hóa về 'YYYY-MM-DDTHH:mm' giờ máy */
 const toDT = v => {
   const s0 = String(v ?? '').trim();
@@ -703,7 +713,7 @@ function setLang(k) {
 /* ====== ĐĂNG NHẬP / TẠO TÀI KHOẢN ====== */
 function renderLogin(mode = 'login', msg = '') {
   S.authMode = mode;
-  const reg = mode === 'register';
+  const reg = false; mode = 'login';
   app.innerHTML = `<main class="auth">
   <section class="auth-brand">
     <div class="logo">${LOGO}<span>${t('appName')}</span></div>
@@ -727,7 +737,7 @@ function renderLogin(mode = 'login', msg = '') {
   <section class="auth-form">
     <div class="auth-lang">${langSwitch()}</div>
     <form class="card form" id="fAuth" novalidate>
-      <div class="seg"><button type="button" data-mode="login" class="${reg ? '' : 'on'}">${t('login')}</button><button type="button" data-mode="register" class="${reg ? 'on' : ''}">${t('register')}</button></div>
+      <h2 style="margin:0 0 4px">${t('login')}</h2><p class="hint" style="margin:0 0 6px">${t('adminOnlyAcc')}</p>
       <label>${t('username')}<input class="in" id="aUser" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
       <label>${t('password')}<input class="in" id="aPass" type="password" autocomplete="${reg ? 'new-password' : 'current-password'}" required></label>
       ${reg ? `<label>${t('password2')}<input class="in" id="aPass2" type="password" autocomplete="new-password" required></label>
@@ -748,7 +758,7 @@ function renderLogin(mode = 'login', msg = '') {
       p.name = document.getElementById('aName').value;
     }
     btn.disabled = true; err.textContent = '';
-    try { const r = await api(reg ? 'register' : 'login', p); S.token = r.token; S.user = r.user; store.set('ct_token', r.token); lastAct = Date.now(); touch(); await loadData(); S.view = tabsOf(S.user).find(k => k !== 'settings') || 'settings'; renderApp(); }
+    try { const r = await api(reg ? 'register' : 'login', p); S.token = r.token; S.user = r.user; store.set('ct_token', r.token); lastAct = lastPing = Date.now(); touch(); if (r.mustChange) return forcePw(p.password); await loadData(); S.view = tabsOf(S.user).find(k => k !== 'settings') || 'settings'; renderApp(); }
     catch (x) { err.textContent = errText(x); btn.disabled = false; }
   };
 }
@@ -1068,7 +1078,7 @@ function bindTx() {
   document.querySelectorAll('[data-ft]').forEach(b => b.onclick = () => { S.f.type = b.dataset.ft; document.querySelectorAll('[data-ft]').forEach(x => x.classList.toggle('on', x === b)); renderTxList(); });
   document.getElementById('csv').onclick = () => {
     const rows = filteredTx().map(x => [x.datetime.replace('T', ' '), x.username, uname(x.username), x.type === 'thu' ? t('inc') : t('exp'), catName(x.category), x.amount, x.note, x.fixed ? t('yes') : '']);
-    const csv = '﻿' + [[t('hdrDate'), t('account'), t('fullName'), t('hdrType'), t('category'), t('amount'), t('note'), t('fixed')], ...rows].map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+    const csv = '﻿' + [[t('hdrDate'), t('account'), t('fullName'), t('hdrType'), t('category'), t('amount'), t('note'), t('fixed')], ...rows].map(r => r.map(v => `"${String(typeof v === 'string' && /^[=+\-@\t\r]/.test(v) ? "'" + v : v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
     try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = `thu-chi-${S.month}.csv`; document.body.appendChild(a); a.click(); a.remove(); toast(DEMO ? t('csvDemo') : t('csvDone')); } catch (e) { toast(t('csvBlocked')); }
   };
 }
@@ -1199,9 +1209,11 @@ function vUsers() {
         <label class="f">${t('adminPw')}<input class="in" id="pgPw" type="password" autocomplete="current-password"></label>
         <button class="btn danger">${t('purgeBtn')}</button>
       </form><p class="err" id="pgErr"></p></article>
+    <article class="card full"><header class="ch"><h2>${t('authLog')}</h2><span class="legend">${t('authLogHint')}</span></header><div id="authLog">${t('loading')}</div></article>
   </section>`;
 }
 function bindUsers() {
+  loadAuthLog();
   document.getElementById('fNewU').onsubmit = async e => {
     e.preventDefault(); const err = document.getElementById('nuErr'), btn = e.target.querySelector('button');
     btn.disabled = true; err.textContent = '';
@@ -1245,7 +1257,7 @@ function vSettings() {
     <article class="card"><header class="ch"><h2>${t('changePw')}</h2></header><form class="form" id="fPw">
       <label>${t('curPw')}<input class="in" id="pwOld" type="password" autocomplete="current-password"></label>
       <label>${t('newPw')}<input class="in" id="pwNew" type="password" autocomplete="new-password"></label>
-      <label>${t('password2')}<input class="in" id="pwNew2" type="password" autocomplete="new-password"></label>
+      <label>${t('password2')}<input class="in" id="pwNew2" type="password" autocomplete="new-password"></label><p class="hint">${t('pwPolicy')}</p>
       <button class="btn primary">${t('changePw')}</button><p class="err" id="pwErr"></p></form></article>
     ${isAdmin() ? `<article class="card"><header class="ch"><h2>${t('usersTitle')}</h2></header><p class="hint">${t('manageUsersHint')}</p><button class="btn primary" style="margin-top:14px" data-nav="users">${t('open')} · ${S.users.length} ${t('account').toLowerCase()}</button></article>` : ''}
     <article class="card"><header class="ch"><h2>${t('data')}</h2></header>
@@ -1712,18 +1724,64 @@ function openPermsForm(un) {
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-uperm]'); if (b && S.user && isAdmin() && !e.target.closest('#modal')) openPermsForm(b.dataset.uperm); });
 
+
+/* ====== BẢO MẬT: đổi mật khẩu bắt buộc, đăng nhập 1 lần qua máy chủ, nhật ký đăng nhập ====== */
+Object.assign(L.vi, { adminOnlyAcc: 'Tài khoản do admin cấp. Liên hệ admin nếu chưa có hoặc quên mật khẩu.', mustTitle: 'Bạn cần đổi mật khẩu', mustMsg: 'Mật khẩu hiện tại là mật khẩu mặc định hoặc quá yếu. Đặt mật khẩu mới (ít nhất 8 ký tự, có cả chữ và số) để tiếp tục.', relogin: 'Đã đổi mật khẩu. Đăng nhập lại bằng mật khẩu mới.', ssoTry: 'Đang đăng nhập qua Cổng QLTS…', authLog: 'Nhật ký đăng nhập', authLogHint: 'Đăng nhập đúng, sai, đăng nhập 1 lần và đổi mật khẩu gần đây', rOk: 'Đúng', rFail: 'Sai mật khẩu', rBlocked: 'Bị chặn tạm', rSso: 'Qua Cổng QLTS', rPw: 'Đổi mật khẩu', pwPolicy: 'Ít nhất 8 ký tự, có cả chữ và số.' });
+Object.assign(L.en, { adminOnlyAcc: 'Accounts are issued by the admin. Contact the admin if you have none or forgot your password.', mustTitle: 'You need to change your password', mustMsg: 'Your current password is a default or too weak. Set a new one (at least 8 characters with letters and numbers) to continue.', relogin: 'Password changed. Sign in again with the new password.', ssoTry: 'Signing in through the QLTS portal…', authLog: 'Sign-in log', authLogHint: 'Recent successful and failed sign-ins, portal sign-ins and password changes', rOk: 'Success', rFail: 'Wrong password', rBlocked: 'Temporarily blocked', rSso: 'Via QLTS portal', rPw: 'Password changed', pwPolicy: 'At least 8 characters with letters and numbers.' });
+Object.assign(L.ht, { adminOnlyAcc: 'Se admin ki bay kont. Kontakte admin si ou pa genyen oswa ou bliye modpas ou.', mustTitle: 'Ou dwe chanje modpas ou', mustMsg: 'Modpas ou se modpas default oswa li twò fèb. Mete yon nouvo (omwen 8 karaktè, ak lèt epi chif) pou kontinye.', relogin: 'Modpas chanje. Konekte ankò ak nouvo modpas la.', ssoTry: 'Ap konekte atravè pòtay QLTS…', authLog: 'Jounal koneksyon', authLogHint: 'Dènye koneksyon reyisi, echwe, pòtay ak chanjman modpas', rOk: 'Reyisi', rFail: 'Move modpas', rBlocked: 'Bloke pou kounye a', rSso: 'Atravè pòtay QLTS', rPw: 'Modpas chanje', pwPolicy: 'Omwen 8 karaktè, ak lèt epi chif.' });
+Object.assign(L.vi.err, { session_idle: 'Đã tự đăng xuất vì không thao tác trong 2 phút', slow_down: 'Sai mật khẩu nhiều lần. Đợi 30 giây rồi thử lại.', must_change: 'Bạn cần đổi mật khẩu trước', weak_pw: 'Mật khẩu này quá dễ đoán, chọn mật khẩu khác', same_pw: 'Mật khẩu mới phải khác mật khẩu cũ', sso_no_access: 'Tài khoản Cổng QLTS chưa được cấp quyền Sổ Thu Chi', sso_no_account: 'Cổng QLTS chưa liên kết đúng tài khoản Sổ Thu Chi', sso_fail: 'Không kết nối được Cổng QLTS' });
+Object.assign(L.en.err, { session_idle: 'Signed out after 2 minutes of inactivity', slow_down: 'Too many wrong passwords. Wait 30 seconds and try again.', must_change: 'You need to change your password first', weak_pw: 'This password is too easy to guess; choose another', same_pw: 'The new password must differ from the old one', sso_no_access: 'Your QLTS portal account has no access to Money Book', sso_no_account: 'The QLTS portal is not linked to a valid Money Book account', sso_fail: 'Could not reach the QLTS portal' });
+Object.assign(L.ht.err, { session_idle: 'Ou dekonekte apre 2 minit san aktivite', slow_down: 'Twòp move modpas. Tann 30 segonn epi eseye ankò.', must_change: 'Ou dwe chanje modpas ou anvan', weak_pw: 'Modpas sa a twò fasil, chwazi yon lòt', same_pw: 'Nouvo modpas la dwe diferan', sso_no_access: 'Kont pòtay QLTS ou pa gen aksè nan Kaye Lajan', sso_no_account: 'Pòtay QLTS pa lye ak yon bon kont', sso_fail: 'Nou pa ka jwenn pòtay QLTS la' });
+function forcePw(oldPw) {
+  S.forcePw = false; if (!modal.hidden) closeModal(); S.forcePw = true;
+  openModal(`<form class="sheet sm" id="fForce" novalidate><header><h2>${t('mustTitle')}</h2></header><p class="hint">${t('mustMsg')}</p>
+    <label class="f" style="margin-top:12px">${t('curPw')}<input class="in" id="fpOld" type="password" autocomplete="current-password" value="${esc(oldPw || '')}"></label>
+    <label class="f" style="margin-top:10px">${t('newPw')}<input class="in" id="fpNew" type="password" autocomplete="new-password"></label>
+    <label class="f" style="margin-top:10px">${t('password2')}<input class="in" id="fpNew2" type="password" autocomplete="new-password"></label>
+    <p class="err" id="fpErr"></p><footer><button type="button" class="btn ghost" id="fpOut">${t('logout')}</button><button class="btn primary">${t('changePw')}</button></footer></form>`);
+  setTimeout(() => document.getElementById(oldPw ? 'fpNew' : 'fpOld').focus(), 50);
+  document.getElementById('fpOut').onclick = () => logout();
+  document.getElementById('fForce').onsubmit = async e => {
+    e.preventDefault(); const err = document.getElementById('fpErr'), nw = document.getElementById('fpNew').value;
+    if (nw !== document.getElementById('fpNew2').value) { err.textContent = t('pwMismatch'); return; }
+    if (!(nw.length >= 8 && /[A-Za-z]/.test(nw) && /\d/.test(nw))) { err.textContent = errTextKey('short_pw'); return; }
+    try { await api('changePassword', { oldPassword: document.getElementById('fpOld').value, newPassword: nw }); S.forcePw = false; store.set('ct_token', null); S.token = null; logout(t('relogin')); }
+    catch (x) { err.textContent = errText(x); }
+  };
+}
+async function trySSO() {
+  let ps = null; try { ps = JSON.parse(localStorage.getItem('qlts_session') || sessionStorage.getItem('qlts_session') || 'null'); } catch (e) {}
+  if (!ps || !ps.token) return false;
+  try { if (sessionStorage.getItem('ct_sso')) return false; sessionStorage.setItem('ct_sso', '1'); } catch (e) {}
+  app.innerHTML = `<div class="loading">${t('ssoTry')}</div>`;
+  try {
+    const r = await api('ssoLogin', { portalToken: ps.token });
+    S.token = r.token; S.user = r.user; store.set('ct_token', r.token); lastAct = lastPing = Date.now(); touch();
+    await loadData(); S.view = tabsOf(S.user).find(k => k !== 'settings') || 'settings'; renderApp(); return true;
+  } catch (e) { store.set('ct_token', null); S.token = S.user = null; const m = String(e && e.message); renderLogin('login', m === 'sso_fail' || m === 'bad_action' || m === 'network' ? '' : errText(e)); return true; }
+}
+async function loadAuthLog() {
+  const box = document.getElementById('authLog'); if (!box) return;
+  try {
+    const r = await api('listAuthLog'), lab = { ok: t('rOk'), fail: t('rFail'), blocked: t('rBlocked'), sso: t('rSso'), pw_change: t('rPw') };
+    box.innerHTML = (r.log || []).length ? `<div class="tblw"><table class="tbl stack"><thead><tr><th>${t('hdrDate')}</th><th>${t('username')}</th><th>${t('dStatus')}</th><th>${t('note')}</th></tr></thead><tbody>${r.log.map(x => `<tr class="${x.result === 'fail' || x.result === 'blocked' ? 'lbad' : ''}"><td>${esc(String(x.time).replace('T', ' '))}</td><td>${esc(x.username)}</td><td>${esc(lab[x.result] || x.result)}</td><td>${esc(x.note)}</td></tr>`).join('')}</tbody></table></div>` : empty('—');
+  } catch (e) { box.innerHTML = empty(errText(e)); }
+}
+
 /* ====== ĐĂNG XUẤT + TỰ THOÁT SAU 2 PHÚT ====== */
 const IDLE_MS = 2 * 60 * 1000;
-function logout(msg) { store.set('ct_token', null); store.set('ct_last', null); S.token = S.user = null; S.tx = []; S.users = []; S.viewUser = 'all'; S.view = 'home'; if (!modal.hidden) closeModal(); tip.hidden = true; renderLogin('login', msg || ''); }
+function logout(msg) { const tk = S.token; if (tk && !DEMO) remote('logout', { token: tk }).catch(() => {}); S.forcePw = false; store.set('ct_token', null); store.set('ct_last', null); S.token = S.user = null; S.tx = []; S.users = []; S.viewUser = 'all'; S.view = 'home'; if (!modal.hidden) closeModal(); tip.hidden = true; renderLogin('login', msg || ''); }
 const touch = () => { if (S.user) store.set('ct_last', Date.now()); };
 let lastAct = Date.now();
 ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach(ev => addEventListener(ev, () => { lastAct = Date.now(); }, { passive: true, capture: true }));
+let lastPing = Date.now();
+setInterval(() => { if (S.user && !S.forcePw && Date.now() - lastAct < 60000 && Date.now() - lastPing > 50000) { lastPing = Date.now(); api('ping').catch(() => {}); } }, 10000);
 setInterval(() => { if (!S.user) return; const last = Math.max(lastAct, +store.get('ct_last') || 0); if (Date.now() - last > IDLE_MS) logout(t('autoOut')); else if (Date.now() - lastAct < 15000) touch(); }, 5000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.user && Date.now() - Math.max(lastAct, +store.get('ct_last') || 0) > IDLE_MS) logout(t('autoOut')); });
 
 /* ====== MODAL, TOAST ====== */
 function openModal(html) { modal.innerHTML = html; modal.hidden = false; document.body.style.overflow = 'hidden'; }
-function closeModal() { modal.hidden = true; modal.innerHTML = ''; document.body.style.overflow = ''; }
+function closeModal() { if (S.forcePw) return; modal.hidden = true; modal.innerHTML = ''; document.body.style.overflow = ''; }
 function ask(title, msg, ok, danger) {
   return new Promise(res => {
     openModal(`<div class="sheet sm" role="alertdialog"><h2>${esc(title)}</h2><p class="hint">${esc(msg)}</p><footer><button class="btn ghost" data-r="0">${t('cancel')}</button><button class="btn ${danger ? 'danger' : 'primary'}" data-r="1">${esc(ok)}</button></footer></div>`);
@@ -1772,8 +1830,8 @@ document.addEventListener('change', e => { if (e.target.id === 'uSel') { S.viewU
   app.innerHTML = `<div class="loading">${t('loading')}</div>`;
   S.token = store.get('ct_token');
   if (S.token && Date.now() - (+store.get('ct_last') || 0) > IDLE_MS) { store.set('ct_token', null); S.token = null; return renderLogin('login', t('autoOut')); }
-  if (!S.token) return renderLogin();
-  try { S.user = (await api('me')).user; lastAct = Date.now(); touch(); await loadData(); renderApp(); }
+  if (!S.token) { if (!DEMO && await trySSO()) return; return renderLogin(); }
+  try { const me = await api('me'); S.user = me.user; lastAct = lastPing = Date.now(); touch(); if (me.mustChange) return forcePw(''); await loadData(); renderApp(); }
   catch (e) { store.set('ct_token', null); S.token = null; renderLogin('login', errText(e)); }
 })();
 }
